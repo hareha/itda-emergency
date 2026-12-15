@@ -67,7 +67,7 @@ html,body{margin:0;height:100%;background:#000;color:#F2EDE2;font-family:-apple-
 // 11/26 앱 · 웹에서 나가기 — 앱(웹뷰)은 체험 화면을 닫고, 웹은 뒤로
 document.getElementById('back2').addEventListener('click', function () { document.getElementById('close').click(); });
 try { if (window.M100_T) document.getElementById('back2').textContent = window.M100_T('돌아가기'); } catch (e) {}
-document.getElementById('close').addEventListener('click', function () { if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'close' })); else if (history.length > 1) history.back(); else location.href = 'https://app.it-ta.com/exhibition/monet100'; });
+document.getElementById('close').addEventListener('click', function () { if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'close' })); else if (history.length > 1) history.back(); else location.href = '../../../index.html'; });
 (function () {
   var q = new URLSearchParams(location.search), DEBUG = q.has('debug'), ROT = q.has('rot') ? +q.get('rot') || 0 : 0,   // 11/25 폰 확인: 돌린 타깃도 엔진이 원래(가로) 방향으로 알려 줌 → 돌리지 않음(0). 점검용 ?rot=1 · ?rot=-1
       SLAM = q.has('slam');   // 11/26: 기본 끔 — 켜면 아이폰이 '동작 및 방향 접근' 허락 창을 띄우고 첫 터치가 필요해서(시작 단추). 그림 인식만으로도 매 장면 벽에 붙음
