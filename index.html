@@ -1,50 +1,696 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>MONET 100 · 체험</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="/itda-emergency/vendor/jsd/gh/fonts-archive/Freesentation/Freesentation.css">
-<link rel="stylesheet" href="/itda-emergency/vendor/jsd/gh/fonts-archive/Paperlogy/Paperlogy.css">
-<style>
-/* 비상용 사본(GitHub Pages) — it-ta.com · Supabase 를 쓰지 않는다. 색 · 카드 = 앱 theme.ts(canvas #F1F1EF · 흰 카드 R20 · 강조 세이지) */
-:root{--bg:#F1F1EF;--card:#FFFFFF;--ink:#111111;--sub:#707070;--line:#E4E1DA;--sage:#739071}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Freesentation,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-h1{margin:8px 4px 6px;font:800 28px Paperlogy,sans-serif}
-.lead{margin:0 4px 18px;font-size:15px;color:var(--sub);line-height:1.5}
-.sec{margin:22px 4px 10px;font-size:17px;font-weight:700}
-.list{display:flex;flex-direction:column;gap:10px}
-a.row{display:flex;align-items:center;gap:14px;padding:12px;background:var(--card);border-radius:20px;color:inherit;text-decoration:none}
-a.row:active{opacity:.7}
-.row img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none;background:var(--line)}
-.row .t{flex:1;min-width:0}
-.row b{display:block;font-size:17px;font-weight:700}
-.row span{display:block;margin-top:3px;font-size:13px;color:var(--sub)}
-.row i{flex:none;width:9px;height:9px;border-top:2px solid #B8B4AB;border-right:2px solid #B8B4AB;transform:rotate(45deg);margin-right:8px}
-.doc{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;text-decoration:none}
-</style>
-</head>
-<body>
-<main>
-  <h1>MONET 100 체험</h1>
-  <p class="lead">앱 대신 이 화면에서 체험과 도슨트를 이용해 주세요.</p>
+<html lang="ko"><head><meta name="robots" content="noindex">
+    <meta charset="utf-8">
+    <meta httpequiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>MONET 100</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    
+  <link rel="icon" href="data:,"><style id="snap-css">[stylesheet-group="0"] { }
+html { text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+body { margin: 0px; }
+input::-webkit-search-cancel-button, input::-webkit-search-decoration, input::-webkit-search-results-button, input::-webkit-search-results-decoration { display: none; }
+[stylesheet-group="1"] { }
+.css-g5y9jx { align-content: flex-start; align-items: stretch; background-color: rgba(0, 0, 0, 0); border: 0px solid black; box-sizing: border-box; display: flex; flex-basis: auto; flex-direction: column; flex-shrink: 0; list-style: none; margin: 0px; min-height: 0px; min-width: 0px; padding: 0px; position: relative; text-decoration: none; z-index: 0; }
+.css-9pa8cd { inset: 0px; height: 100%; opacity: 0; position: absolute; width: 100%; z-index: -1; }
+.css-146c3p1 { background-color: rgba(0, 0, 0, 0); border: 0px solid black; box-sizing: border-box; color: rgb(0, 0, 0); display: inline; font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; list-style: none; margin: 0px; padding: 0px; position: relative; text-align: start; text-decoration: none; white-space: pre-wrap; overflow-wrap: break-word; }
+.css-1jxf684 { background-color: rgba(0, 0, 0, 0); border: 0px solid black; box-sizing: border-box; color: inherit; display: inline; font: inherit; list-style: none; margin: 0px; padding: 0px; position: relative; text-align: inherit; text-decoration: none; white-space: inherit; overflow-wrap: break-word; }
+.css-11aywtz { appearance: none; background-color: rgba(0, 0, 0, 0); border-radius: 0px; border: 0px solid black; box-sizing: border-box; font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0px; padding: 0px; resize: none; }
+[stylesheet-group="2"] { }
+.r-xoduu5 { display: inline-flex; }
+.r-13awgt0 { flex: 1 1 0%; }
+.r-fx7oqy { border-color: rgb(0, 0, 255); }
+.r-rs99b7 { border-width: 1px; }
+.r-60ke3l { border-color: rgb(0, 128, 0); }
+.r-d045u9 { border-width: 2px; }
+.r-4a18lf { border-color: rgb(255, 0, 0); }
+.r-1udh08x { overflow: hidden; }
+.r-krxsd3 { display: -webkit-box; }
+.r-1qsk4np { overflow: clip; }
+.r-1jkafct { border-radius: 2px; }
+.r-edyy15 { padding: 8px; }
+.r-1awa8pu { border-color: rgb(101, 119, 134); }
+.r-1phboty { border-style: solid; }
+.r-1jyn79y { border-color: rgb(0, 150, 136); }
+.r-9x6qib { border-color: rgb(204, 214, 221); }
+.r-1d4xg89 { border-color: rgb(170, 184, 194); }
+.r-crgep1 { margin: 0px; }
+.r-t60dpp { padding: 0px; }
+.r-ywje51 { margin: auto; }
+.r-1j16mh1 { border-radius: 100%; }
+.r-6t2glc { border-radius: 40px; }
+.r-1dzdj1l { border-radius: 10px; }
+.r-1bq2mok { margin: 3px; }
+.r-1uu6nss { padding: 5px; }
+.r-1sp51qo { padding: 10px; }
+.r-1rvyss1 { border-color: rgba(255, 255, 255, 0.2); }
+.r-z2wwpe { border-radius: 4px; }
+.r-d23pfw { padding: 24px; }
+.r-1f0042m { border-radius: 5px; }
+.r-wg31gx { border-color: rgb(49, 53, 56); }
+.r-1q9bdsx { border-radius: 12px; }
+.r-1xfd6ze { border-radius: 8px; }
+.r-1pcd2l5 { padding: 20px; }
+.r-11mg6pl { border-color: rgb(255, 255, 255); }
+.r-1meaeyl { border-color: rgb(217, 217, 212); }
+.r-cpet4d { border-radius: 999px; }
+.r-y47klf { border-radius: 20px; }
+.r-1txcine { border-radius: 13px; }
+.r-cdmcib { border-radius: 3px; }
+.r-nsbfu8 { padding: 16px; }
+.r-16uyjmq { border-radius: 22px; }
+.r-rarpw2 { border-color: rgba(42, 33, 25, 0.45); }
+.r-494qqr { padding: 32px; }
+.r-6ncur5 { border-radius: 18px; }
+.r-mqx6nv { border-color: rgba(58, 53, 43, 0.14); }
+.r-mxi0ws { border-color: rgb(211, 204, 190); }
+.r-eg6o18 { border-style: dashed; }
+.r-1rf8fdq { border-width: 1.5px; }
+.r-tuq35u { padding: 4px; }
+.r-1867qdf { border-radius: 16px; }
+.r-whuqzp { padding: 18px; }
+.r-1slz7xr { padding: 14px; }
+.r-1fuqb1j { border-radius: 24px; }
+.r-1ylenci { border-radius: 15px; }
+.r-1b1w6ad { border-color: rgb(115, 144, 113); }
+.r-x8s5t7 { border-color: rgb(214, 213, 208); }
+.r-t23y2h { border-radius: 14px; }
+.r-yzdwqy { border-color: rgb(17, 17, 17); }
+.r-9tootv { border-color: rgb(241, 240, 236); }
+.r-1mxhqmb { border-radius: 11px; }
+[stylesheet-group="2.1"] { }
+.r-n7gxbd { padding-left: 4px; padding-right: 4px; }
+.r-ytbthy { padding-bottom: 10px; padding-top: 10px; }
+.r-cxgwc0 { padding-left: 24px; padding-right: 24px; }
+.r-is05cd { padding-left: 8px; padding-right: 8px; }
+.r-n5f61p { margin-bottom: 3px; margin-top: 3px; }
+.r-jdiy1a { margin-left: 11px; margin-right: 11px; }
+.r-1e084wi { padding-left: 0px; padding-right: 0px; }
+.r-184id4b { margin-bottom: 12px; margin-top: 12px; }
+.r-jusfrs { margin-left: 12px; margin-right: 12px; }
+.r-1rsorjc { padding-left: 36px; padding-right: 36px; }
+.r-17q4wm6 { margin-left: 5px; margin-right: 5px; }
+.r-1yd117h { padding-bottom: 7px; padding-top: 7px; }
+.r-1ntr0p { padding-left: 5px; padding-right: 5px; }
+.r-1d7mnkm { padding-bottom: 15px; padding-top: 15px; }
+.r-11f147o { padding-bottom: 8px; padding-top: 8px; }
+.r-3o4zer { padding-left: 12px; padding-right: 12px; }
+.r-w7s2jr { padding-bottom: 16px; padding-top: 16px; }
+.r-f8sm7e { margin-left: auto; margin-right: auto; }
+.r-ugi1tw { padding-left: 5%; padding-right: 5%; }
+.r-u9wvl5 { padding-left: 20px; padding-right: 20px; }
+.r-1mmae3n { padding-bottom: 12px; padding-top: 12px; }
+.r-cnw61z { padding-bottom: 4px; padding-top: 4px; }
+.r-1m1l54l { padding-left: 11px; padding-right: 11px; }
+.r-1ubuhtd { padding-left: 10px; padding-right: 10px; }
+.r-1ml3abn { padding-bottom: 14px; padding-top: 14px; }
+.r-ywh0we { padding-bottom: 13px; padding-top: 13px; }
+.r-11gswi8 { padding-left: 3px; padding-right: 3px; }
+.r-iaysbf { padding-bottom: 17px; padding-top: 17px; }
+.r-18c5d7m { padding-left: 6px; padding-right: 6px; }
+.r-vuvdlw { padding-bottom: 6px; padding-top: 6px; }
+.r-3pj75a { padding-left: 16px; padding-right: 16px; }
+.r-13qvkgd { padding-bottom: 34px; padding-top: 34px; }
+[stylesheet-group="2.2"] { }
+.r-10s2tm5 { left: 0%; }
+.r-dqe1q { right: 0%; }
+.r-rci37q { left: 100%; }
+.r-16o8guy { right: 100%; }
+.r-1e97lx8 { margin-right: 3px; }
+.r-1sqnqi2 { margin-left: 3px; }
+.r-1lhn9r { margin-left: -14.5px; }
+.r-1g4tz6n { margin-right: -14.5px; }
+.r-vpmibe { right: -3px; }
+.r-c59us2 { left: -3px; }
+.r-1vl2501 { padding-right: 24px; }
+.r-1euzeng { padding-left: 24px; }
+.r-w67my2 { padding-left: 16px; }
+.r-1h31txp { padding-right: 16px; }
+.r-1cwvpvk { margin-left: 12px; }
+.r-1a11zyx { margin-right: 12px; }
+.r-uhung1 { margin-left: 10px; }
+.r-9mo606 { margin-right: 10px; }
+.r-wizibn { margin-left: 5px; }
+.r-qb41rp { margin-right: 5px; }
+[stylesheet-group="3"] { }
+.r-1p0dtai { bottom: 0px; }
+.r-1d2f490 { left: 0px; }
+.r-u8s1d { position: absolute; }
+.r-zchlnj { right: 0px; }
+.r-ipm5af { top: 0px; }
+.r-105ug2t { pointer-events: auto !important; }
+.r-12vffkv > * { pointer-events: auto; }
+.r-12vffkv { pointer-events: none !important; }
+.r-ah5dr5 > * { pointer-events: none; }
+.r-ah5dr5 { pointer-events: auto !important; }
+.r-633pao > * { pointer-events: none; }
+.r-633pao { pointer-events: none !important; }
+.r-11yh6sk { overflow-x: hidden; }
+.r-buy8e9 { overflow-y: hidden; }
+.r-19z077z { touch-action: none; }
+.r-2eszeu::-webkit-scrollbar { display: none; }
+.r-2eszeu { scrollbar-width: none; }
+.r-150rngu { }
+.r-eqz5dr { flex-direction: column; }
+.r-16y2uox { flex-grow: 1; }
+.r-1wbh5a2 { flex-shrink: 1; }
+.r-1rnoaur { overflow-y: auto; }
+.r-agouwx { transform: translateZ(0px); }
+.r-18u37iz { flex-direction: row; }
+.r-lltvgl { overflow-x: auto; }
+.r-1777fci { justify-content: center; }
+.r-gtdqiz { position: sticky; }
+.r-mhe3cw { z-index: 10; }
+.r-mfh4gg { scroll-snap-type: x mandatory; }
+.r-1ocf4r9 { scroll-snap-type: y mandatory; }
+.r-cpa5s6 { scroll-snap-align: start; }
+.r-1euycsn { flex-direction: row-reverse; }
+.r-1d5kdc7 { flex-direction: column-reverse; }
+.r-173mzie { transform: scaleY(-1); }
+.r-10v3vxq { transform: scaleX(-1); }
+.r-19wmn03 { width: 20px; }
+.r-u92y06 { background-color: rgb(255, 165, 0); }
+.r-1mlwlqe { flex-basis: auto; }
+.r-417010 { z-index: 0; }
+.r-1niwhzg { background-color: rgba(0, 0, 0, 0); }
+.r-vvn4in { background-position: center center; }
+.r-u6sd8q { background-repeat: no-repeat; }
+.r-4gszlv { background-size: cover; }
+.r-1pi2tsx { height: 100%; }
+.r-13qz1uu { width: 100%; }
+.r-1wyyakw { z-index: -1; }
+.r-1sxrcry { background-size: auto; }
+.r-ehq7j7 { background-size: contain; }
+.r-1mrlafo { background-position: 0px center; }
+.r-17leim2 { background-repeat: repeat; }
+.r-x3cy2q { background-size: 100% 100%; }
+.r-dnmrzs { max-width: 100%; }
+.r-1udbk01 { text-overflow: ellipsis; }
+.r-3s2u2q { white-space: nowrap; }
+.r-1iln25a { overflow-wrap: normal; }
+.r-8akbws { -webkit-box-orient: vertical; }
+.r-lrvibr { user-select: none; }
+.r-1xnzce8 { user-select: text; }
+.r-1loqt21 { cursor: pointer; }
+.r-1awozwy { align-items: center; }
+.r-11j9u27 { visibility: hidden; }
+.r-17bb2tj { animation-duration: 0.75s; }
+.r-1muvv40 { animation-iteration-count: infinite; }
+.r-1yef0xd { animation-name: r-11cv4x; }
+@-webkit-keyframes r-11cv4x { 
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes r-11cv4x { 
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.r-1ldzwu0 { animation-timing-function: linear; }
+.r-1abnn5w { animation-play-state: paused; }
+.r-z80fyv { height: 20px; }
+.r-1r8g8re { height: 36px; }
+.r-1acpoxo { width: 36px; }
+.r-eafdt9 { transition-duration: 0.15s; }
+.r-1i6wzkk { transition-property: opacity; }
+.r-1otgn73 { touch-action: manipulation; }
+.r-14sbq61 { background-color: rgb(33, 150, 243); }
+.r-jwli3a { color: rgb(255, 255, 255); }
+.r-majxgm { font-weight: 500; }
+.r-fdjqy7 { text-align: left; }
+.r-1ff274t { text-align: right; }
+.r-q4m81j { text-align: center; }
+.r-tsynxw { text-transform: uppercase; }
+.r-11mpjr4 { background-color: rgb(223, 223, 223); }
+.r-c68hjy { color: rgb(161, 161, 161); }
+.r-10ptun7 { height: 16px; }
+.r-1janqcz { width: 16px; }
+.r-7q8q6z { cursor: default; }
+.r-1ei5mc7 { cursor: inherit; }
+.r-14lw9ot { background-color: rgb(255, 255, 255); }
+.r-11udlyb { background-color: rgb(0, 150, 136); }
+.r-rs94m5 { background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjxzdmcKICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIgogICB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiCiAgIHhtbG5zOnN2Zz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgdmVyc2lvbj0iMS4xIgogICB2aWV3Qm94PSIwIDAgMSAxIgogICBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWluWU1pbiBtZWV0Ij4KICA8cGF0aAogICAgIGQ9Ik0gMC4wNDAzODA1OSwwLjYyNjc3NjcgMC4xNDY0NDY2MSwwLjUyMDcxMDY4IDAuNDI5Mjg5MzIsMC44MDM1NTMzOSAwLjMyMzIyMzMsMC45MDk2MTk0MSB6IE0gMC4yMTcxNTcyOSwwLjgwMzU1MzM5IDAuODUzNTUzMzksMC4xNjcxNTcyOSAwLjk1OTYxOTQxLDAuMjczMjIzMyAwLjMyMzIyMzMsMC45MDk2MTk0MSB6IgogICAgIGlkPSJyZWN0Mzc4MCIKICAgICBzdHlsZT0iZmlsbDojZmZmZmZmO2ZpbGwtb3BhY2l0eToxO3N0cm9rZTpub25lIiAvPgo8L3N2Zz4K"); }
+.r-dkge59 { background-color: rgb(170, 184, 194); }
+.r-30o5oe { appearance: none; }
+.r-1xcajam { position: fixed; }
+.r-sfbmgh { z-index: 9999; }
+.r-9daxd3 { animation-duration: 250ms; }
+.r-leqjx2 { animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+.r-s62m2j { animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715); }
+.r-xx3c9p { animation-name: r-imtty0; }
+@-webkit-keyframes r-imtty0 { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes r-imtty0 { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.r-6dt33c { opacity: 1; }
+.r-g3mlsw { animation-name: r-t2lo5v; }
+@-webkit-keyframes r-t2lo5v { 
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes r-t2lo5v { 
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.r-orgf3d { opacity: 0; }
+.r-1qulhi1 { animation-name: r-1pzkwqh; }
+@-webkit-keyframes r-1pzkwqh { 
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(0%); }
+}
+@keyframes r-1pzkwqh { 
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(0%); }
+}
+.r-ghxds0 { transform: translateY(0%); }
+.r-13aq9py { animation-name: r-1iq689l; }
+@-webkit-keyframes r-1iq689l { 
+  0% { transform: translateY(0%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes r-1iq689l { 
+  0% { transform: translateY(0%); }
+  100% { transform: translateY(100%); }
+}
+.r-bi4vy9 { transform: translateY(100%); }
+.r-1ny4l3l { outline-style: none; }
+.r-1qd0xha { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.r-7cikom { font-size: inherit; }
+.r-1c6unfx { forced-color-adjust: none; }
+.r-4v7adb { height: 5px; }
+.r-1ay1djp { animation-duration: 1s; }
+.r-ebwn4k { animation-name: r-q67da2; }
+@-webkit-keyframes r-q67da2 { 
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+@keyframes r-q67da2 { 
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+.r-97e31f { padding-bottom: env(safe-area-inset-bottom); }
+.r-bv2aro { padding-left: env(safe-area-inset-left); }
+.r-hxflta { padding-right: env(safe-area-inset-right); }
+.r-10xqauy { padding-top: env(safe-area-inset-top); }
+.r-1dernwh { height: 70%; }
+.r-13tjlyg { transition-duration: 0.1s; }
+.r-k200y { align-self: flex-start; }
+.r-1ewcgjf { box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 3px; }
+.r-6taxm2::-webkit-input-placeholder { color: var(--placeholderTextColor); opacity: 1; }
+.r-6taxm2::placeholder { color: var(--placeholderTextColor); opacity: 1; }
+.r-van48c { caret-color: transparent; }
+.r-173mn98 { align-self: flex-end; }
+.r-1onu96p { }
+.r-1b43r93 { font-size: 14px; }
+.r-8ay8q1 { letter-spacing: 0.1px; }
+.r-rjixqe { line-height: 20px; }
+.r-icoktb { opacity: 0.5; }
+.r-1472mwg { height: 24px; }
+.r-lrsllp { width: 24px; }
+.r-60vfwk { min-width: 1px; }
+.r-1inkyih { font-size: 17px; }
+.r-356f0p { letter-spacing: 0.35px; }
+.r-1habvwh { align-items: flex-start; }
+.r-kemksi { background-color: rgb(0, 0, 0); }
+.r-1kihuf0 { align-self: center; }
+.r-76blku { height: 21px; }
+.r-1xzupcd { width: 13px; }
+.r-qklmqi { border-bottom-width: 1px; }
+.r-1oszu61 { align-items: stretch; }
+.r-ws9h79 { left: 4px; }
+.r-12f6czt { top: 17px; }
+.r-3mc0re { right: 8px; }
+.r-vboj7i { top: -7px; }
+.r-1ld3bg { top: -4px; }
+.r-1i10wst { font-size: 18px; }
+.r-5oul0u { margin-bottom: 8px; }
+.r-1kb76zh { margin-right: 8px; }
+.r-knv0ih { margin-top: 8px; }
+.r-1h0z5md { justify-content: flex-start; }
+.r-17s6mgv { justify-content: flex-end; }
+.r-1iusvr4 { flex-basis: 0px; }
+.r-qfi6ny { top: 30000px; }
+.r-184en5c { z-index: 1; }
+.r-h0d30l { height: 28px; }
+.r-726pan { width: 31px; }
+.r-o4n3w5 { width: 23px; }
+.r-18nhz7w { top: -3px; }
+.r-10x49cs { font-size: 10px; }
+.r-135wba7 { line-height: 24px; }
+.r-n6v787 { font-size: 13px; }
+.r-1enofrn { font-size: 12px; }
+.r-1nlw0im { bottom: 8px; }
+.r-1r74h94 { left: 8px; }
+.r-ubezar { font-size: 16px; }
+.r-1pm8pkb { font-family: Courier; }
+.r-1g80hic { opacity: 0.8; }
+.r-vacyoi { padding-bottom: 64px; }
+.r-lpb231 { height: 168px; }
+.r-1nxhmzv { margin-bottom: 28px; }
+.r-1c85bru { width: 270px; }
+.r-19oahor { font-size: 64px; }
+.r-1vr29t4 { font-weight: 800; }
+.r-so7y2g { line-height: 64px; }
+.r-uho16t { font-size: 34px; }
+.r-aruset { font-weight: 200; }
+.r-6gpygo { margin-bottom: 12px; }
+.r-14gqq1x { margin-top: 4px; }
+.r-bt1l66 { min-height: 20px; }
+.r-kizejy { color: rgb(155, 161, 166); }
+.r-17u3ijr { background-color: rgba(155, 161, 166, 0.27); }
+.r-11v9fek { min-width: 180px; }
+.r-1ssbvtb { gap: 12px; }
+.r-1no09lo { margin-top: 28px; }
+.r-1r4fvd0 { color: rgb(82, 169, 255); }
+.r-adyw6z { font-size: 20px; }
+.r-mro3nb { background-color: rgb(21, 23, 24); }
+.r-1xpsq9i { box-shadow: rgba(0, 0, 0, 0.33) 0px 3px 3px; }
+.r-1i71y14 { gap: 14px; }
+.r-1ge9hsw { max-width: 960px; }
+.r-zz5t5d { font-size: 28px; }
+.r-vw2c0b { font-weight: bold; }
+.r-qn3fzs { padding-bottom: 24px; }
+.r-1wtj0ep { justify-content: space-between; }
+.r-wfqgy4 { transition-duration: 100ms; }
+.r-17tloay { opacity: 0.6; }
+.r-y7v2we { background-color: rgb(32, 36, 37); }
+.r-eu3ka { height: 40px; }
+.r-1aockid { width: 40px; }
+.r-1cmwbt1 { gap: 8px; }
+.r-1kfrs79 { font-weight: 600; }
+.r-1w6e6rj { flex-wrap: wrap; }
+.r-1ikidpy { letter-spacing: 0.5px; }
+.r-17tb59b { opacity: 0.7; }
+.r-x11e5r { font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.r-1ghxqbu { font-variant: tabular-nums; }
+.r-1ui5ee8 { font-size: 32px; }
+.r-cqee49 { color: rgb(0, 0, 0); }
+.r-1jkjb { margin-left: 8px; }
+.r-18u1ve8 { color: rgba(255, 255, 255, 0.4); }
+.r-1ddef8g { text-decoration-line: underline; }
+.r-1a2p6p6 { text-decoration-style: solid; }
+.r-1w2pmg { height: 0px; }
+.r-1h2t8mc { width: 0px; }
+.r-102gzdx { height: 52px; }
+.r-htfu76 { margin-left: -8px; }
+.r-sga3zk { height: 64px; }
+.r-ttdzmv { padding-top: 12px; }
+.r-1m7fwk6 { margin-left: -2px; }
+.r-qsz3a2 { color: rgb(17, 17, 17); }
+.r-vlj7z { font-family: Paperlogy, Freesentation, sans-serif; }
+.r-1x35g6 { font-size: 24px; }
+.r-b88u0q { font-weight: 700; }
+.r-156q2ks { margin-top: 10px; }
+.r-f1odvy { margin-bottom: 6px; }
+.r-z5qs1h { gap: 2px; }
+.r-1jw0kyq { color: rgb(95, 95, 88); }
+.r-1k25im9 { height: 26px; }
+.r-q53hjp { background-color: rgb(238, 242, 236); }
+.r-kirchd { color: rgb(91, 117, 89); }
+.r-ep8a71 { background-color: rgb(17, 17, 17); }
+.r-gm1voc { background-color: rgb(241, 241, 239); }
+.r-waf8v5 { background-color: rgb(217, 103, 47); }
+.r-9aw3ui { gap: 4px; }
+.r-zqbl9b { background-color: rgb(230, 229, 225); }
+.r-1c2bjph { border-top-color: rgb(241, 240, 236); }
+.r-5kkj8d { border-top-width: 1px; }
+.r-1kz6sp { width: 52px; }
+.r-a023e6 { font-size: 15px; }
+.r-hbpseb { line-height: 22px; }
+.r-14yzgew { line-height: 18px; }
+.r-1cvj4g8 { margin-top: 1px; }
+.r-iphfwy { padding-bottom: 4px; }
+.r-tskmnb { padding-top: 8px; }
+.r-12ubb6f { margin-left: -6px; }
+.r-kc8jnq { margin-top: 6px; }
+.r-1v1z2uz { margin-top: 32px; }
+.r-1lv6n6r { color: rgb(118, 118, 111); }
+.r-16dba41 { font-weight: 400; }
+.r-oj0f1d { line-height: 19.5px; }
+.r-131miar { padding-top: 18px; }
+.r-15zivkp { margin-bottom: 4px; }
+.r-hjklzo { line-height: 19px; }
+.r-1bymd8e { margin-top: 2px; }
+.r-12afh5s { border-bottom-color: rgb(241, 240, 236); }
+.r-h3s6tt { height: 48px; }
+.r-5w96uw { color: rgb(69, 69, 65); }
+.r-ojf8lh { gap: 6px; }
+.r-6x5vvj { border-bottom-color: rgb(236, 233, 226); }
+.r-jhww2n { background-color: rgba(24, 20, 16, 0.88); }
+.r-1qd3ng6 { box-shadow: rgba(0, 0, 0, 0.22) 0px 4px 10px; }
+.r-1ugchlj { height: 44px; }
+.r-1ff5aok { right: 20px; }
+.r-usgzl9 { width: 44px; }
+.r-gbqte3 { z-index: 60; }
+.r-1ib0j7w { background-color: rgb(233, 199, 122); }
+.r-ky29hr { bottom: 2px; }
+.r-1y7e96w { min-width: 22px; }
+.r-kquydp { right: -4px; }
+.r-7i4hyh { color: rgb(26, 20, 16); }
+.r-1exf2r { font-size: 9.5px; }
+.r-d1h5ae { border-top-color: rgb(230, 227, 220); }
+.r-713nl8 { box-shadow: rgba(0, 0, 0, 0.07) 0px -6px 16px; }
+.r-14i55fq { background-color: rgb(236, 233, 226); }
+.r-1hlnpa { height: 3px; }
+.r-1xpzped { background-color: rgb(115, 144, 113); }
+.r-1el8sus { min-height: 72px; }
+.r-cf2dz1 { background-color: rgb(245, 243, 238); }
+.r-rwqe4o { width: 48px; }
+.r-1sg8ghl { z-index: 1000; }
+.r-ento23 { top: 62%; }
+.r-1pnwn9g { gap: 18px; }
+.r-19b6yz7 { left: 32px; }
+.r-1wx54gg { right: 32px; }
+.r-og6jqf { top: 58%; }
+.r-1aa9ipq { color: rgba(255, 255, 255, 0.88); }
+.r-139pxrg { background-color: rgba(255, 255, 255, 0.16); }
+.r-dqa1tq { width: 180px; }
+.r-6026j { background-color: rgba(255, 255, 255, 0.85); }
+.r-1xc1bs1 { color: rgba(255, 255, 255, 0.72); }
+.r-wrgrhu { color: rgb(217, 103, 47); }
+.r-3ucsff { letter-spacing: 0.2px; }
+.r-1cpgegm { line-height: 41px; }
+.r-19bl0xb { color: rgb(112, 112, 112); }
+.r-1s2bzr4 { margin-top: 12px; }
+.r-5fcqz0 { line-height: 17px; }
+.r-1fbisui { border-bottom-color: rgba(17, 17, 17, 0.1); }
+.r-8t4cdq { background-color: rgb(236, 227, 210); }
+.r-1cufcdp { background-color: rgba(17, 17, 17, 0.24); }
+.r-18yzcnr { height: 22px; }
+.r-92ng3h { width: 1px; }
+.r-1rngwi6 { margin-left: 6px; }
+.r-1dpkw9 { letter-spacing: 0.3px; }
+.r-1eovk8k { background-color: rgba(0, 0, 0, 0.35); }
+.r-7mdpej { max-width: 360px; }
+.r-1ovcxkk { border-top-color: rgb(236, 233, 226); }
+.r-rf4aiv { aspect-ratio: 0.75 / 1; }
+.r-u954fl { background-color: rgb(240, 233, 220); }
+.r-185k3ot { background-color: rgb(246, 243, 238); }
+.r-rk30ru { color: rgb(189, 181, 166); }
+.r-f1w8kp { border-top-left-radius: 20px; }
+.r-cqzzvf { border-top-right-radius: 20px; }
+.r-u0ci3n { border-bottom-left-radius: 20px; }
+.r-1hd4d43 { border-bottom-right-radius: 20px; }
+.r-12rqra3 { padding-bottom: 6px; }
+.r-13gvty3 { padding-top: 6px; }
+.r-ueyrd6 { line-height: 36px; }
+.r-waer2z { line-height: 25px; }
+.r-13yce4e { border-top-width: 0px; }
+.r-1mi0q7o { padding-bottom: 10px; }
+.r-m611by { padding-top: 10px; }
+.r-170w6zn { bottom: 4px; }
+.r-s5r7i3 { top: 4px; }
+.r-jm114q { color: rgb(138, 137, 131); }
+.r-jumn1c { bottom: -1px; }
+.r-epq5cr { height: 2px; }
+.r-1t68eob { left: 10px; }
+.r-8eqzbf { right: 10px; }
+.r-1xquds7 { bottom: -10px; }
+.r-ly9mpj { box-shadow: rgba(0, 0, 0, 0.18) 0px 6px 10px -6px; }
+.r-1or9b2r { height: 10px; }
+.r-pezta { z-index: 5; }
+.r-9cviqr { margin-left: 2px; }
+.r-17grq5a { margin-right: -8px; }
+.r-1mwlp6a { height: 56px; }
+.r-18tzken { width: 56px; }
+.r-du03p3 { height: 78.65px; }
+.r-1w88a7h { width: 220px; }
+.r-obd0qt { align-items: flex-end; }
+.r-eaezby { line-height: 26px; }
+.r-rabhyy { padding-bottom: 28px; }
+.r-10iw8no { padding-top: 28px; }
+.r-1koy0sw { color: rgb(133, 133, 127); }
+.r-1kt6imw { line-height: 27px; }
+.r-1c92x1x { line-height: 31px; }
+.r-1d7gupr { margin-top: 22px; }
+.r-fyomxp { margin-top: 34px; }
+.r-1ifxtd0 { margin-bottom: 16px; }
+.r-1larm2r { color: rgb(74, 74, 74); }
+.r-1wzrnnt { margin-top: 16px; }
+.r-1cwl3u0 { line-height: 16px; }
+.r-1u2v2kk { background-color: rgb(27, 25, 22); }
+.r-dym1qd { height: 219px; }
+.r-2lfw2k { background-color: rgba(0, 0, 0, 0.25); }
+.r-qbteqy { height: 153.3px; }
+.r-tceitz { left: 16px; }
+.r-dukzhd { right: 14px; }
+.r-h7zev3 { top: 14px; }
+.r-5wzy5h { text-shadow: rgba(0, 0, 0, 0.5) 0px 1px 6px; }
+.r-1moh23t { bottom: 16px; }
+.r-rjocqu { left: 18px; }
+.r-kpc20e { color: rgba(255, 255, 255, 0.8); }
+.r-1ujkv8a { aspect-ratio: 1 / 1; }
+.r-1bu9ja9 { height: 84%; }
+.r-o6e10k { width: 84%; }
+.r-1d09ksm { align-items: baseline; }
+.r-zl2h9q { margin-bottom: 2px; }
+.r-1g7fiml { height: 30px; }
+.r-1444osr { margin-top: 18px; }
+.r-xd6kpl { padding-bottom: 8px; }
+.r-vf5l4x { color: rgb(207, 207, 203); }
+.r-ch9las { color: rgb(181, 180, 174); }
+.r-1st2lme { color: rgb(115, 144, 113); }
+.r-1pz39u2 { align-self: stretch; }
+.r-1iww7jx { width: 28px; }
+.r-1anhcgc { left: 13px; }
+.r-m5arl1 { width: 2px; }
+.r-bvlit7 { margin-bottom: -12px; }
+.r-bcqeeo { min-width: 0px; }
+.r-oebo59 { height: 128px; }
+.r-18cqb73 { color: rgb(185, 205, 182); }
+.r-1s1ct0n { background-color: rgb(226, 225, 220); }
+.r-1jj8364 { margin-left: auto; }
+.r-9wfyu0 { column-gap: 12px; }
+.r-k8qxaj { padding-bottom: 20px; }
+.r-95jzfe { padding-top: 16px; }
+.r-1cya0hk { row-gap: 20px; }
+.r-1t0mtkj { height: 99.375px; }
+.r-1lyu9ey { width: 159px; }
+.r-10yl4k { line-height: 21px; }
+.r-18ka9w4 { background-color: rgb(242, 239, 231); }
+.r-l71dzp { margin-top: 14px; }
+.r-v7q6y9 { height: 277px; }
+.r-oyptcs { width: 330px; }
+.r-kmnoo5 { background-color: rgba(38, 48, 42, 0.82); }
+.r-1ebgqk7 { bottom: 10px; }
+.r-580adz { gap: 5px; }
+.r-1ta3fxp { column-gap: 8px; }
+.r-hv712p { row-gap: 8px; }
+.r-l5ki1k { width: 161px; }
+.r-16lqohi { background-color: rgb(94, 125, 95); }
+.r-yc9v9c { width: 22px; }
+.r-f4gmv6 { gap: 16px; }
+.r-gdym2g { border-top-color: rgb(221, 218, 210); }
+.r-1munkrq { box-shadow: rgba(0, 0, 0, 0.08) 0px -8px 18px; }
+.r-uaa2di { gap: 10px; }
+html, body { height: 100%; }
+body { overflow: hidden; }
+#root { display: flex; height: 100%; flex: 1 1 0%; }
+[data-expoimage] .cross-dissolve { transition-property: opacity; animation-fill-mode: forwards; }
+[data-expoimage] .cross-dissolve-start:not(.transitioning) { opacity: 0; }
+[data-expoimage] .cross-dissolve-active { opacity: 1; }
+[data-expoimage] .cross-dissolve-end { opacity: 0; }
+[data-expoimage] .flip-from-left { transition-property: transform, opacity; transform-origin: center center; transition-timing-function: var(--expo-image-timing,linear), steps(2, jump-none) !important; }
+[data-expoimage] .flip-from-left-container { width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; perspective: 1000px; }
+[data-expoimage] .flip-from-left-start:not(.transitioning) { transform: translateZ(calc(var(--expo-image-width,1000px) * -1.25)) rotateY(-180deg); opacity: 0; }
+[data-expoimage] .flip-from-left-active { transform: translateZ(0px) rotateY(0deg); opacity: 1; }
+[data-expoimage] .flip-from-left-end { transform: translateZ(calc(var(--expo-image-width,1000px) * -1.25)) rotateY(180deg); opacity: 0; }
+[data-expoimage] .flip-from-right { transition-property: transform, opacity; transform-origin: center center; transition-timing-function: var(--expo-image-timing,linear), steps(2, jump-none) !important; }
+[data-expoimage] .flip-from-right-container { width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; perspective: 1000px; }
+[data-expoimage] .flip-from-right-start:not(.transitioning) { transform: translateZ(calc(var(--expo-image-width,1000px) * -1.25)) rotateY(180deg); opacity: 0; }
+[data-expoimage] .flip-from-right-active { transform: translateZ(0px) rotateY(0deg); opacity: 1; }
+[data-expoimage] .flip-from-right-end { transform: translateZ(calc(var(--expo-image-width,1000px) * -1.25)) rotateY(-180deg); opacity: 0; }
+[data-expoimage] .flip-from-top { transition-property: transform, opacity; transform-origin: center center; transition-timing-function: var(--expo-image-timing,linear), steps(2, jump-none) !important; }
+[data-expoimage] .flip-from-top-container { width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; perspective: 1000px; }
+[data-expoimage] .flip-from-top-start:not(.transitioning) { transform: translateZ(calc(var(--expo-image-height,1000px) * -1.5)) rotateX(180deg); opacity: 0; }
+[data-expoimage] .flip-from-top-active { transform: translateZ(0px) rotateX(0deg); opacity: 1; }
+[data-expoimage] .flip-from-top-end { transform: translateZ(calc(var(--expo-image-height,1000px) * -1.5)) rotateX(-180deg); opacity: 0; }
+[data-expoimage] .flip-from-bottom { transition-property: transform, opacity; transform-origin: center center; transition-timing-function: var(--expo-image-timing,linear), steps(2, jump-none) !important; }
+[data-expoimage] .flip-from-bottom-container { width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; perspective: 1000px; }
+[data-expoimage] .flip-from-bottom-start:not(.transitioning) { transform: translateZ(calc(var(--expo-image-height,1000px) * -1.25)) rotateX(-180deg); opacity: 0; }
+[data-expoimage] .flip-from-bottom-active { transform: translateZ(0px) rotateX(0deg); opacity: 1; }
+[data-expoimage] .flip-from-bottom-end { transform: translateZ(calc(var(--expo-image-height,1000px) * -1.25)) rotateX(180deg); opacity: 0; }
+[data-expoimage] .image-timing-linear { --expo-image-timing: linear; }
+[data-expoimage] .image-timing-ease-in { --expo-image-timing: ease-in; }
+[data-expoimage] .image-timing-ease-out { --expo-image-timing: ease-out; }
+[data-expoimage] .image-timing-ease-in-out { --expo-image-timing: ease-in-out; }
+@font-face { font-family: Paperlogy; font-weight: 800; font-style: normal; src: url("/itda-emergency/vendor/noonnu/Paperlogy-8ExtraBold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Paperlogy; font-weight: 600; font-style: normal; src: url("/itda-emergency/vendor/noonnu/Paperlogy-6SemiBold.woff2") format("woff2"); font-display: swap; }
+html[lang="ko"] body, html[lang="ko"] body * { word-break: keep-all; }
+@font-face { font-family: ionicons; src: url("/itda-emergency/app/assets/vendor/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf"); font-display: auto; }
+</style></head>
 
-  <a class="doc" href="docent.html">도슨트 듣기</a>
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"><div class="css-g5y9jx r-13awgt0"><div class="css-g5y9jx" style="flex: 1 1 0%; background-color: rgb(25, 26, 24); align-items: center;"><div class="css-g5y9jx" style="flex: 1 1 0%; width: 100%; max-width: 480px; background-color: rgb(255, 255, 255);"><div style="position: absolute; inset: 0px; pointer-events: none; visibility: hidden;"></div><div class="css-g5y9jx r-13awgt0"><div class="css-g5y9jx r-13awgt0 r-1p0dtai r-1d2f490 r-u8s1d r-zchlnj r-ipm5af" style="background-color: rgb(242, 242, 242); display: flex;"><div class="css-g5y9jx r-13awgt0"><div class="css-g5y9jx r-13awgt0"><div class="css-g5y9jx r-gm1voc r-13awgt0"><div class="css-g5y9jx r-1awozwy r-gm1voc r-18u37iz r-u9wvl5 r-pezta" style="padding-top: 0px; height: 52px;"><button aria-label="뒤로" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-eu3ka r-1777fci r-htfu76 r-1aockid" type="button"><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(17, 17, 17); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><div class="css-g5y9jx r-9cviqr r-633pao">   <div aria-label="MONET 100" class="css-g5y9jx r-1mlwlqe r-1udh08x r-417010" style="height: 26px; width: 72.7273px;"><div class="css-g5y9jx r-1niwhzg r-vvn4in r-u6sd8q r-1p0dtai r-1pi2tsx r-1d2f490 r-u8s1d r-zchlnj r-ipm5af r-13qz1uu r-1wyyakw r-ehq7j7" style="filter: url(&quot;#tint-0&quot;); background-image: url(&quot;/itda-emergency/app/assets/assets/images/logo_monet.9665f6e5b7cdd564c35d250b8f34dceb.png&quot;);"></div><img alt="MONET 100" draggable="false" class="css-9pa8cd" src="/itda-emergency/app/assets/assets/images/logo_monet.9665f6e5b7cdd564c35d250b8f34dceb.png"><svg style="position: absolute; height: 0px; visibility: hidden; width: 0px;"><defs><filter id="tint-0"><feFlood flood-color="#111111"></feFlood><feComposite in2="SourceAlpha" operator="in"></feComposite></filter></defs></svg></div></div><div class="css-g5y9jx" style="flex: 1 1 0%;"></div><div class="css-g5y9jx r-1meaeyl r-cpet4d r-rs99b7 r-cnw61z r-1m1l54l"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-1enofrn r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">전시 중</div></div><button aria-label="Language" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-18u37iz r-9aw3ui r-eu3ka r-1rngwi6 r-18c5d7m" type="button"><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 21px; color: rgb(17, 17, 17); font-family: ionicons; font-weight: normal; font-style: normal;"></div><div dir="auto" class="css-146c3p1 r-qsz3a2 r-n6v787 r-b88u0q r-1dpkw9" style="font-family: Freesentation, -apple-system, sans-serif;">KO</div></button><button aria-label="마이페이지" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-eu3ka r-1777fci r-1rngwi6 r-17grq5a r-1aockid" type="button"><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 28px; color: rgb(17, 17, 17); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button></div><div class="css-g5y9jx r-150rngu r-eqz5dr r-16y2uox r-1wbh5a2 r-11yh6sk r-1rnoaur r-agouwx r-2eszeu"><div class="css-g5y9jx"><div class="css-g5y9jx r-14lw9ot r-f1w8kp r-cqzzvf r-jusfrs r-14gqq1x r-1udh08x" style="height: 518.17px;"><div class="css-g5y9jx" style="transform: scale(1);"><div class="css-g5y9jx r-1mlwlqe r-1udh08x r-417010" style="width: 366px; height: 518.17px;"><div class="css-g5y9jx r-1niwhzg r-vvn4in r-u6sd8q r-1p0dtai r-1pi2tsx r-1d2f490 r-u8s1d r-zchlnj r-ipm5af r-13qz1uu r-1wyyakw r-4gszlv" style="background-image: url(&quot;/itda-emergency/app/assets/assets/images/poster_monet.83057c58237ea95ee8c4ab6612c30d56.jpg&quot;);"></div><img alt="" draggable="false" class="css-9pa8cd" src="/itda-emergency/app/assets/assets/images/poster_monet.83057c58237ea95ee8c4ab6612c30d56.jpg"></div></div></div><div class="css-g5y9jx r-14lw9ot r-u0ci3n r-1hd4d43 r-jusfrs r-12rqra3 r-u9wvl5 r-13gvty3"><div class="css-g5y9jx r-13yce4e"><div class="css-g5y9jx r-12afh5s r-qklmqi r-18u37iz r-1i71y14 r-1mmae3n"><div dir="auto" class="css-146c3p1 r-1lv6n6r r-n6v787 r-hjklzo r-usgzl9" style="font-family: Freesentation, -apple-system, sans-serif;">기간</div><div dir="auto" class="css-146c3p1 r-qsz3a2 r-13awgt0 r-a023e6 r-1ghxqbu r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">2026. 12. 5 — 2027. 2. 28</div></div><div class="css-g5y9jx r-12afh5s r-18u37iz r-1i71y14 r-1mmae3n" style="border-bottom-width: 0px;"><div dir="auto" class="css-146c3p1 r-1lv6n6r r-n6v787 r-hjklzo r-usgzl9" style="font-family: Freesentation, -apple-system, sans-serif;">장소</div><div dir="auto" class="css-146c3p1 r-qsz3a2 r-13awgt0 r-a023e6 r-1ghxqbu r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">신세계본점 더 헤리티지 4F 뮤지엄</div></div></div></div><div class="css-g5y9jx r-gtdqiz r-ipm5af r-mhe3cw"><div class="css-g5y9jx r-gm1voc r-1mi0q7o r-3o4zer r-m611by"><div class="css-g5y9jx r-14lw9ot r-y47klf r-18u37iz r-102gzdx r-tuq35u"><div class="css-g5y9jx r-ep8a71 r-1867qdf r-170w6zn r-ws9h79 r-u8s1d r-s5r7i3 r-633pao" style="width: 89.5px; transform: translateX(0px);"></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-1777fci"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-a023e6 r-jwli3a r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">도슨트</div></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-1777fci"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-jm114q r-a023e6 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">체험</div></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-1777fci"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-jm114q r-a023e6 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">공간 안내</div></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-1777fci"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-jm114q r-a023e6 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">관람 정보</div></div></div><div class="css-g5y9jx r-1niwhzg r-1xquds7 r-ly9mpj r-1or9b2r r-1d2f490 r-u8s1d r-zchlnj r-633pao" style="opacity: 1;"></div></div></div><div class="css-g5y9jx"><div class="css-g5y9jx r-14lw9ot r-y47klf r-jusfrs r-rabhyy r-u9wvl5 r-10iw8no" style="margin-top: 0px;"><div dir="auto" class="css-146c3p1 r-1koy0sw r-vlj7z r-1inkyih r-1kfrs79 r-1kt6imw">1874년 파리, 기존의 기준을 벗어난
+새로운 그림들이 등장했습니다.
+모네의 〈인상, 해돋이〉를 향한 비평가의 조롱은
+훗날 인상주의라는 이름으로 남았습니다.</div><div dir="auto" class="css-146c3p1 r-qsz3a2 r-vlj7z r-1x35g6 r-b88u0q r-1c92x1x r-1d7gupr r-1ff274t">그러나 시대는 이미
+새로운 감각을
+요구하고 있었습니다.</div><div class="css-g5y9jx r-fyomxp"><div class="css-g5y9jx r-waf8v5 r-epq5cr r-1ifxtd0 r-lrsllp"></div><div dir="auto" class="css-146c3p1 r-1larm2r r-a023e6 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-qsz3a2 r-1vr29t4" style="font-family: Freesentation, -apple-system, sans-serif;">MONET 100</span>: 시대를 읽는 감각의 계보는 클로드 모네 서거 100주년을 기념하는 미디어·체험 전시입니다. 19세기 파리의 살롱과 시민사회, 산업혁명과 사진술의 발전을 따라 인상주의가 탄생한 시대를 만나고, 모네의 연작과 정원, 빛의 변화를 직접 경험합니다.</div><div dir="auto" class="css-146c3p1 r-1larm2r r-a023e6 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif; margin-top: 12px;">모네가 모두에게 익숙한 풍경을 새롭게 바라보았듯, 오늘 우리에게 필요한 감각은 무엇인지 생각해 보는 전시입니다.</div></div></div><div class="css-g5y9jx r-14lw9ot r-y47klf r-jusfrs r-156q2ks r-whuqzp"><div class="css-g5y9jx r-obd0qt r-18u37iz r-1ssbvtb r-1wtj0ep r-6gpygo"><div class="css-g5y9jx" style="flex-shrink: 1; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-vlj7z r-adyw6z r-b88u0q r-eaezby">도슨트</div></div></div><div class="css-g5y9jx r-1444osr"><div class="css-g5y9jx r-1d09ksm r-12afh5s r-qklmqi r-18u37iz r-1cmwbt1 r-15zivkp r-xd6kpl"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-vlj7z r-1inkyih r-b88u0q">4층</div></div><button aria-label="01 접수 및 안내" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/kv_monet_land.e8aebbd6572d028d073cfaff56fe2b8a.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">01</span>  접수 및 안내</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:18</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="02 살롱" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/m_vision.bbf7c5bdeab185a0fa858546bf864730.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">02</span>  살롱</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:57</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="03 변화의 복도 · 시민사회" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/card_society.1dab40939605b7a1143d11c014b71d39.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">03</span>  변화의 복도 · 시민사회</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:52</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="04-1 변화의 복도 · 산업혁명" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/card_industry.5e51b9877d08aa4ef9b996c31f32987e.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">04-1</span>  변화의 복도 · 산업혁명</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:39</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="04-2 변화의 복도 · 튜브 물감" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/z_etretat.393802785f29afa1645dcd5a5e006227.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">04-2</span>  변화의 복도 · 튜브 물감</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:33</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="05 변화의 복도 · 사진기" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/z_nadar.8e95b57443bb0251e699d160b1f34428.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">05</span>  변화의 복도 · 사진기</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:30</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="06 인상파 전시회" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/art_sunrise.78499fe2dad2cc18d5d62d84d673679e.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">06</span>  인상파 전시회</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:47</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button></div><div class="css-g5y9jx r-1444osr"><div class="css-g5y9jx r-1d09ksm r-12afh5s r-qklmqi r-18u37iz r-1cmwbt1 r-15zivkp r-xd6kpl"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-vlj7z r-1inkyih r-b88u0q">3층</div></div><button aria-label="07 모네 전시관 · 연작 소개" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/z_series.4fe39707cec0a57ee268565f3121c167.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">07</span>  모네 전시관 · 연작 소개</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:26</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="08 생라자르역" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/z_lazare.21f87118b51a2b918d72073d98108ed4.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">08</span>  생라자르역</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:34</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="09 루앙 대성당" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/s_rouen.7a6c16e547c27357c599ee35214832d7.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">09</span>  루앙 대성당</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:38</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="10 런던 국회의사당" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/s_london.e0c8c40a9a9fbf0967474f02e12f30ee.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">10</span>  런던 국회의사당</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:35</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="11 포플러나무" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/s_poplars.d71d004e2bf88c203df6a7e1e21f3cc6.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">11</span>  포플러나무</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:34</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="12 건초더미 연작" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/s_haystacks.5e5d8ef55a8b08518ae14a078f895f71.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">12</span>  건초더미 연작</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:36</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="13 수련" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/s_waterlilies.9d80c94d84693481e179bb1ed25d63bd.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">13</span>  수련</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:39</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="14 지베르니" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/z_giverny.c625afd4bd2e2259dad3f9817879a923.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">14</span>  지베르니</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:21</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="15 건초더미 체험 공간" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/art_meules.e0c6d7ba3cd0b8721e8693db5cb5e0ec.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">15</span>  건초더미 체험 공간</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:48</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button><button aria-label="16 감각의 계보 및 마무리 · 전실" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-13awgt0 r-18u37iz r-1ssbvtb r-f1odvy r-bcqeeo r-vuvdlw" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/z_lineage.40a2eced4c6e129a65950332f733d8aa.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;"><span class="css-1jxf684 r-wrgrhu r-1ghxqbu" style="font-family: Freesentation, -apple-system, sans-serif;">16</span>  감각의 계보 및 마무리 · 전실</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">0:51</div></div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 24px; color: rgb(95, 95, 88); font-family: ionicons; font-weight: normal; font-style: normal;"></div></button></div></div><div class="css-g5y9jx r-14lw9ot r-y47klf r-jusfrs r-156q2ks r-whuqzp"><div class="css-g5y9jx r-obd0qt r-18u37iz r-1ssbvtb r-1wtj0ep r-6gpygo"><div class="css-g5y9jx" style="flex-shrink: 1; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-vlj7z r-adyw6z r-b88u0q r-eaezby">체험</div></div></div><div class="css-g5y9jx" style="margin-top: 6px;"><div class="css-g5y9jx r-gm1voc r-1867qdf r-3o4zer"><button aria-label="살롱 심사위원" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-18u37iz r-1ssbvtb r-ytbthy" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/card_salon.6a2d03979c3e4502ad4bcc4cffe42a2d.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">살롱</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">심사위원</div></div><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="#BDBDB7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div class="css-g5y9jx r-gm1voc r-1867qdf r-3o4zer" style="margin-top: 10px;"><button aria-label="시민사회 바티뇰파 전단지 찾기" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-18u37iz r-1ssbvtb r-ytbthy" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/card_society.1dab40939605b7a1143d11c014b71d39.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">시민사회</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">바티뇰파 전단지 찾기</div></div><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="#BDBDB7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button aria-label="사람들의 대화 듣기" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-18u37iz r-1ssbvtb r-ytbthy r-1c2bjph r-5kkj8d" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/talk_cafe.05b7f59307752d2829afc4cb3200e25d.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">시민사회</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">사람들의 대화 듣기</div></div><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="#BDBDB7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div class="css-g5y9jx r-gm1voc r-1867qdf r-3o4zer" style="margin-top: 10px;"><button aria-label="산업혁명 기차표 찾기" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-18u37iz r-1ssbvtb r-ytbthy" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/card_industry.5e51b9877d08aa4ef9b996c31f32987e.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">산업혁명</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">기차표 찾기</div></div><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="#BDBDB7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div class="css-g5y9jx r-gm1voc r-1867qdf r-3o4zer" style="margin-top: 10px;"><button aria-label="튜브물감 튜브물감 찾기" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-18u37iz r-1ssbvtb r-ytbthy" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/card_atelier.990c8465350d83f004e52170a5066519.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">튜브물감</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">튜브물감 찾기</div></div><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="#BDBDB7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div class="css-g5y9jx r-gm1voc r-1867qdf r-3o4zer" style="margin-top: 10px;"><button aria-label="인상파 전시회 인상, 해돋이 수집" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-18u37iz r-1ssbvtb r-ytbthy" type="button"><div data-expoimage="true" class="css-g5y9jx" style="overflow: hidden; width: 52px; height: 52px; border-radius: 12px; background-color: rgb(241, 241, 239);"><div class="cross-dissolve-container"><img class="cross-dissolve transitioning cross-dissolve-active image-timing-null" fetchpriority="auto" loading="lazy" src="/itda-emergency/app/assets/assets/images/card_monet.dd1051ae4ffcc9c9a3bdf84cb85219ad.jpg" style="object-position: left 50% top 50%; width: 100%; height: 100%; position: absolute; left: 0px; top: 0px; object-fit: cover; transition-duration: 220ms; transition-timing-function: linear;"></div></div><div class="css-g5y9jx" style="flex: 1 1 0%; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-1jw0kyq r-n6v787 r-14yzgew r-1cvj4g8" style="font-family: Freesentation, -apple-system, sans-serif;">인상파 전시회</div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-a023e6 r-1kfrs79 r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">인상, 해돋이 수집</div></div><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="#BDBDB7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div></div><button aria-label="나의 수집품 0개" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-gm1voc r-1867qdf r-1slz7xr" type="button" style="margin-top: 14px;"><div class="css-g5y9jx r-1awozwy r-18u37iz r-1wtj0ep"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-1inkyih r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">나의 수집품</div><div dir="auto" class="css-146c3p1 r-1jw0kyq r-a023e6 r-1ghxqbu r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">0 / 5</div></div><div class="css-g5y9jx r-18u37iz r-1cmwbt1 r-1s2bzr4"><div class="css-g5y9jx r-rf4aiv r-1dzdj1l r-1udh08x r-1awozwy r-185k3ot r-mxi0ws r-eg6o18 r-1rf8fdq r-9aw3ui r-1777fci" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-rk30ru r-vlj7z r-1inkyih r-b88u0q r-1ikidpy">01</div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 12px; color: rgb(194, 187, 173); font-family: ionicons; font-weight: normal; font-style: normal;"></div></div><div class="css-g5y9jx r-rf4aiv r-1dzdj1l r-1udh08x r-1awozwy r-185k3ot r-mxi0ws r-eg6o18 r-1rf8fdq r-9aw3ui r-1777fci" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-rk30ru r-vlj7z r-1inkyih r-b88u0q r-1ikidpy">02</div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 12px; color: rgb(194, 187, 173); font-family: ionicons; font-weight: normal; font-style: normal;"></div></div><div class="css-g5y9jx r-rf4aiv r-1dzdj1l r-1udh08x r-1awozwy r-185k3ot r-mxi0ws r-eg6o18 r-1rf8fdq r-9aw3ui r-1777fci" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-rk30ru r-vlj7z r-1inkyih r-b88u0q r-1ikidpy">03</div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 12px; color: rgb(194, 187, 173); font-family: ionicons; font-weight: normal; font-style: normal;"></div></div><div class="css-g5y9jx r-rf4aiv r-1dzdj1l r-1udh08x r-1awozwy r-185k3ot r-mxi0ws r-eg6o18 r-1rf8fdq r-9aw3ui r-1777fci" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-rk30ru r-vlj7z r-1inkyih r-b88u0q r-1ikidpy">04</div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 12px; color: rgb(194, 187, 173); font-family: ionicons; font-weight: normal; font-style: normal;"></div></div><div class="css-g5y9jx r-rf4aiv r-1dzdj1l r-1udh08x r-1awozwy r-185k3ot r-mxi0ws r-eg6o18 r-1rf8fdq r-9aw3ui r-1777fci" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-rk30ru r-vlj7z r-1inkyih r-b88u0q r-1ikidpy">05</div><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 12px; color: rgb(194, 187, 173); font-family: ionicons; font-weight: normal; font-style: normal;"></div></div></div></button></div><div class="css-g5y9jx r-14lw9ot r-y47klf r-jusfrs r-156q2ks r-whuqzp"><div class="css-g5y9jx r-obd0qt r-18u37iz r-1ssbvtb r-1wtj0ep r-6gpygo"><div class="css-g5y9jx" style="flex-shrink: 1; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-vlj7z r-adyw6z r-b88u0q r-eaezby">공간 안내</div><div dir="auto" class="css-146c3p1 r-1lv6n6r r-n6v787 r-hjklzo r-1bymd8e" style="font-family: Freesentation, -apple-system, sans-serif;">층별 도면과 관람 순서</div></div><button aria-label="공간 안내 3D 지도 보기" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-18u37iz r-9aw3ui r-1472mwg" type="button"><div dir="auto" class="css-146c3p1 r-1jw0kyq r-n6v787 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">3D 지도 보기</div><svg width="15" height="15" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="#5F5F58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div class="css-g5y9jx"><div class="css-g5y9jx r-1d09ksm r-12afh5s r-qklmqi r-18u37iz r-1cmwbt1 r-xd6kpl"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-vlj7z r-adyw6z r-b88u0q r-eaezby">4F</div><div dir="auto" class="css-146c3p1 r-qsz3a2 r-a023e6 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">이해의 층</div><div dir="auto" class="css-146c3p1 r-1lv6n6r r-n6v787 r-1jj8364" style="font-family: Freesentation, -apple-system, sans-serif;">변화의 시대</div></div><button aria-label="4F 이해의 층 3D 지도" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-18ka9w4 r-1q9bdsx r-l71dzp r-1udh08x" type="button"><div class="css-g5y9jx r-1mlwlqe r-1udh08x r-417010 r-v7q6y9 r-oyptcs"><div class="css-g5y9jx r-1niwhzg r-vvn4in r-u6sd8q r-1p0dtai r-1pi2tsx r-1d2f490 r-u8s1d r-zchlnj r-ipm5af r-13qz1uu r-1wyyakw r-4gszlv" style="background-image: url(&quot;/itda-emergency/app/assets/assets/images/map3d_hall1.ec90ccc83b3f5e947df09cc659c0bdaf.jpg&quot;);"></div><img alt="" draggable="false" class="css-9pa8cd" src="/itda-emergency/app/assets/assets/images/map3d_hall1.ec90ccc83b3f5e947df09cc659c0bdaf.jpg"></div><div class="css-g5y9jx r-1awozwy r-kmnoo5 r-1ylenci r-1ebgqk7 r-18u37iz r-580adz r-1g7fiml r-1m1l54l r-u8s1d r-8eqzbf"><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 14px; color: rgb(255, 255, 255); font-family: ionicons; font-weight: normal; font-style: normal;"></div><div dir="auto" class="css-146c3p1 r-jwli3a r-n6v787 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">돌려 보기</div></div></button><div class="css-g5y9jx r-1ta3fxp r-18u37iz r-1w6e6rj r-156q2ks r-hv712p"><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-14lw9ot r-9tootv r-1dzdj1l r-rs99b7 r-18u37iz r-1cmwbt1 r-ytbthy r-1ubuhtd r-l5ki1k"><div class="css-g5y9jx r-1awozwy r-16lqohi r-1mxhqmb r-18yzcnr r-1777fci r-yc9v9c"><div dir="auto" class="css-146c3p1 r-jwli3a r-1enofrn r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">1</div></div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-13awgt0 r-1b43r93 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">살롱</div></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-14lw9ot r-9tootv r-1dzdj1l r-rs99b7 r-18u37iz r-1cmwbt1 r-ytbthy r-1ubuhtd r-l5ki1k"><div class="css-g5y9jx r-1awozwy r-16lqohi r-1mxhqmb r-18yzcnr r-1777fci r-yc9v9c"><div dir="auto" class="css-146c3p1 r-jwli3a r-1enofrn r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">2</div></div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-13awgt0 r-1b43r93 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">변화의 복도</div></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-14lw9ot r-9tootv r-1dzdj1l r-rs99b7 r-18u37iz r-1cmwbt1 r-ytbthy r-1ubuhtd r-l5ki1k"><div class="css-g5y9jx r-1awozwy r-16lqohi r-1mxhqmb r-18yzcnr r-1777fci r-yc9v9c"><div dir="auto" class="css-146c3p1 r-jwli3a r-1enofrn r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">3</div></div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-13awgt0 r-1b43r93 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">인상파 전시회</div></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-14lw9ot r-9tootv r-1dzdj1l r-rs99b7 r-18u37iz r-1cmwbt1 r-ytbthy r-1ubuhtd r-l5ki1k"><div class="css-g5y9jx r-1awozwy r-16lqohi r-1mxhqmb r-18yzcnr r-1777fci r-yc9v9c"><div dir="auto" class="css-146c3p1 r-jwli3a r-1enofrn r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">4</div></div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-13awgt0 r-1b43r93 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">메인 미디어관</div></div></div></div><div class="css-g5y9jx" style="margin-top: 28px;"><div class="css-g5y9jx r-1d09ksm r-12afh5s r-qklmqi r-18u37iz r-1cmwbt1 r-xd6kpl"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-vlj7z r-adyw6z r-b88u0q r-eaezby">3F</div><div dir="auto" class="css-146c3p1 r-qsz3a2 r-a023e6 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">체험의 층</div><div dir="auto" class="css-146c3p1 r-1lv6n6r r-n6v787 r-1jj8364" style="font-family: Freesentation, -apple-system, sans-serif;">모네의 세계</div></div><button aria-label="3F 체험의 층 3D 지도" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-18ka9w4 r-1q9bdsx r-l71dzp r-1udh08x" type="button"><div class="css-g5y9jx r-1mlwlqe r-1udh08x r-417010 r-v7q6y9 r-oyptcs"><div class="css-g5y9jx r-1niwhzg r-vvn4in r-u6sd8q r-1p0dtai r-1pi2tsx r-1d2f490 r-u8s1d r-zchlnj r-ipm5af r-13qz1uu r-1wyyakw r-4gszlv" style="background-image: url(&quot;/itda-emergency/app/assets/assets/images/map3d_hall2.f01bf84cec235487be48f6aae0b8f9ec.jpg&quot;);"></div><img alt="" draggable="false" class="css-9pa8cd" src="/itda-emergency/app/assets/assets/images/map3d_hall2.f01bf84cec235487be48f6aae0b8f9ec.jpg"></div><div class="css-g5y9jx r-1awozwy r-kmnoo5 r-1ylenci r-1ebgqk7 r-18u37iz r-580adz r-1g7fiml r-1m1l54l r-u8s1d r-8eqzbf"><div dir="auto" class="css-146c3p1 r-lrvibr" style="font-size: 14px; color: rgb(255, 255, 255); font-family: ionicons; font-weight: normal; font-style: normal;"></div><div dir="auto" class="css-146c3p1 r-jwli3a r-n6v787 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">돌려 보기</div></div></button><div class="css-g5y9jx r-1ta3fxp r-18u37iz r-1w6e6rj r-156q2ks r-hv712p"><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-14lw9ot r-9tootv r-1dzdj1l r-rs99b7 r-18u37iz r-1cmwbt1 r-ytbthy r-1ubuhtd r-l5ki1k"><div class="css-g5y9jx r-1awozwy r-16lqohi r-1mxhqmb r-18yzcnr r-1777fci r-yc9v9c"><div dir="auto" class="css-146c3p1 r-jwli3a r-1enofrn r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">1</div></div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-13awgt0 r-1b43r93 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">모네 전시관</div></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-14lw9ot r-9tootv r-1dzdj1l r-rs99b7 r-18u37iz r-1cmwbt1 r-ytbthy r-1ubuhtd r-l5ki1k"><div class="css-g5y9jx r-1awozwy r-16lqohi r-1mxhqmb r-18yzcnr r-1777fci r-yc9v9c"><div dir="auto" class="css-146c3p1 r-jwli3a r-1enofrn r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">2</div></div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-13awgt0 r-1b43r93 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">지베르니</div></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-14lw9ot r-9tootv r-1dzdj1l r-rs99b7 r-18u37iz r-1cmwbt1 r-ytbthy r-1ubuhtd r-l5ki1k"><div class="css-g5y9jx r-1awozwy r-16lqohi r-1mxhqmb r-18yzcnr r-1777fci r-yc9v9c"><div dir="auto" class="css-146c3p1 r-jwli3a r-1enofrn r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">3</div></div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-13awgt0 r-1b43r93 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">건초더미 체험 공간</div></div><div tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-14lw9ot r-9tootv r-1dzdj1l r-rs99b7 r-18u37iz r-1cmwbt1 r-ytbthy r-1ubuhtd r-l5ki1k"><div class="css-g5y9jx r-1awozwy r-16lqohi r-1mxhqmb r-18yzcnr r-1777fci r-yc9v9c"><div dir="auto" class="css-146c3p1 r-jwli3a r-1enofrn r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">4</div></div><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-qsz3a2 r-13awgt0 r-1b43r93 r-1kfrs79" style="font-family: Freesentation, -apple-system, sans-serif;">감각의 계보</div></div></div></div></div><div class="css-g5y9jx r-14lw9ot r-y47klf r-jusfrs r-156q2ks r-whuqzp" style="padding-bottom: 40px;"><div class="css-g5y9jx r-obd0qt r-18u37iz r-1ssbvtb r-1wtj0ep r-6gpygo"><div class="css-g5y9jx" style="flex-shrink: 1; min-width: 0px;"><div dir="auto" class="css-146c3p1 r-qsz3a2 r-vlj7z r-adyw6z r-b88u0q r-eaezby">관람 정보</div></div></div><div class="css-g5y9jx r-12afh5s r-qklmqi r-18u37iz r-f4gmv6 r-1mmae3n"><div dir="auto" class="css-146c3p1 r-1jw0kyq r-a023e6 r-hbpseb r-1kz6sp" style="font-family: Freesentation, -apple-system, sans-serif;">기간</div><div class="css-g5y9jx" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-5w96uw r-a023e6 r-1ghxqbu r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">2026. 12. 5 — 2027. 2. 28</div></div></div><div class="css-g5y9jx r-12afh5s r-qklmqi r-18u37iz r-f4gmv6 r-1mmae3n"><div dir="auto" class="css-146c3p1 r-1jw0kyq r-a023e6 r-hbpseb r-1kz6sp" style="font-family: Freesentation, -apple-system, sans-serif;">시간</div><div class="css-g5y9jx" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-5w96uw r-a023e6 r-1ghxqbu r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">11:00 – 20:00</div><div dir="auto" class="css-146c3p1 r-1lv6n6r r-n6v787 r-hjklzo" style="font-family: Freesentation, -apple-system, sans-serif;">입장 마감 19:00 · 미디어 전시 마감 19:30</div></div></div><div class="css-g5y9jx r-12afh5s r-qklmqi r-18u37iz r-f4gmv6 r-1mmae3n"><div dir="auto" class="css-146c3p1 r-1jw0kyq r-a023e6 r-hbpseb r-1kz6sp" style="font-family: Freesentation, -apple-system, sans-serif;">휴관</div><div class="css-g5y9jx" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-5w96uw r-a023e6 r-1ghxqbu r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">신세계백화점 휴점일과 같음</div><div dir="auto" class="css-146c3p1 r-1lv6n6r r-n6v787 r-hjklzo" style="font-family: Freesentation, -apple-system, sans-serif;">2027. 1. 1 · 2. 7 · 2. 8 (백화점 휴점일에 따라 바뀔 수 있음)</div></div></div><div class="css-g5y9jx r-12afh5s r-qklmqi r-18u37iz r-f4gmv6 r-1mmae3n"><div dir="auto" class="css-146c3p1 r-1jw0kyq r-a023e6 r-hbpseb r-1kz6sp" style="font-family: Freesentation, -apple-system, sans-serif;">장소</div><div class="css-g5y9jx" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-5w96uw r-a023e6 r-1ghxqbu r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">신세계본점 더 헤리티지 4F 뮤지엄</div></div></div><div class="css-g5y9jx r-12afh5s r-18u37iz r-f4gmv6 r-1mmae3n" style="border-bottom-width: 0px;"><div dir="auto" class="css-146c3p1 r-1jw0kyq r-a023e6 r-hbpseb r-1kz6sp" style="font-family: Freesentation, -apple-system, sans-serif;">관람권</div><div class="css-g5y9jx" style="flex: 1 1 0%;"><div dir="auto" class="css-146c3p1 r-5w96uw r-a023e6 r-1ghxqbu r-hbpseb" style="font-family: Freesentation, -apple-system, sans-serif;">성인 25,000원 · 청소년 20,000원</div></div></div><div dir="auto" class="css-146c3p1 r-1c2bjph r-5kkj8d r-1lv6n6r r-1enofrn r-5fcqz0 r-14gqq1x r-95jzfe" style="font-family: Freesentation, -apple-system, sans-serif;">주최 SONG DONG HUN Inc. · 주관 KYVIKOS
+후원 주한 프랑스대사관</div></div></div></div></div><div class="css-g5y9jx r-1awozwy r-14lw9ot r-gdym2g r-5kkj8d r-1munkrq r-18u37iz r-uaa2di r-u9wvl5 r-ttdzmv" style="padding-bottom: 12px;"><button aria-label="QR 스캔" role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-gm1voc r-1q9bdsx r-1mwlp6a r-1777fci r-18tzken" type="button"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 8.5V5a1 1 0 0 1 1-1h3.5M15.5 4H19a1 1 0 0 1 1 1v3.5M20 15.5V19a1 1 0 0 1-1 1h-3.5M8.5 20H5a1 1 0 0 1-1-1v-3.5M4 12h16" fill="none" stroke="#111111" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button role="button" tabindex="0" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-ep8a71 r-1q9bdsx r-13awgt0 r-1mwlp6a r-1777fci r-3pj75a" type="button"><div dir="auto" class="css-146c3p1 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-1iln25a r-jwli3a r-1inkyih r-b88u0q" style="font-family: Freesentation, -apple-system, sans-serif;">관람 시작하기</div></button></div></div></div></div></div></div></div></div></div></div>
+  
 
-  <p class="sec">4층 체험</p>
-  <div class="list">
-    <a class="row" href="design/experience-v3/salon.html"><img src="img/cc_salon.jpg" alt=""><div class="t"><b>심사위원</b><span>4층 · 살롱</span></div><i></i></a>
-    <a class="row" href="design/experience-v3/society.html"><img src="img/cc_flyer.jpg" alt=""><div class="t"><b>바티뇰파 전단지 찾기</b><span>4층 · 시민사회</span></div><i></i></a>
-    <a class="row" href="design/experience-v3/xr8/index.html"><img src="img/talk_cafe.jpg" alt=""><div class="t"><b>사람들의 대화 듣기</b><span>4층 · 시민사회</span></div><i></i></a>
-    <a class="row" href="design/experience-v3/industry.html"><img src="img/cc_ticket.jpg" alt=""><div class="t"><b>기차표 찾기</b><span>4층 · 산업혁명</span></div><i></i></a>
-    <a class="row" href="design/experience-v3/atelier.html"><img src="img/cc_paint.jpg" alt=""><div class="t"><b>튜브물감 찾기</b><span>4층 · 튜브물감</span></div><i></i></a>
-    <a class="row" href="design/experience-v3/monet.html"><img src="img/cc_sunrise.jpg" alt=""><div class="t"><b>인상, 해돋이 수집</b><span>4층 · 인상파 전시회</span></div><i></i></a>
-    <a class="row" href="design/experience-v3/exit.html"><img src="img/kv_monet_land.jpg" alt=""><div class="t"><b>기념품 받기</b><span>4층 · 출구</span></div><i></i></a>
-  </div>
-</main>
-</body>
-</html>
+
+<div style="position: fixed; left: 0px; top: 0px; width: 0px; height: 0px; z-index: -1; overflow: hidden; visibility: hidden; transition-duration: 0.05s; transition-property: padding; transition-delay: 0s; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);"></div><div></div><script>
+/* 비상용 첫 화면 — 앱 전시 화면(app.it-ta.com/exhibition/monet100)을 그대로 뜬 정적 HTML 위에 이동만 붙임 */
+(function () {
+  var ROOT = '/itda-emergency/', V3 = ROOT + 'design/experience-v3/';
+  var ID = { '01': 't01', '02': 't02', '03': 't03', '04-1': 't04a', '04-2': 't04b', '05': 't05', '06': 't06', '07': 't08', '08': 't09', '09': 't10', '10': 't11', '11': 't12', '12': 't13', '13': 't14', '14': 't15', '15': 't16', '16': 't17' };
+  var EXP = { '심사위원': 'salon.html', '바티뇰파 전단지 찾기': 'society.html', '사람들의 대화 듣기': 'xr8/index.html', '기차표 찾기': 'industry.html', '튜브물감 찾기': 'atelier.html', '인상, 해돋이 수집': 'monet.html' };
+  function txt(e) { return (e.innerText || '').replace(/\s+/g, ' ').trim(); }
+  function go(u) { location.href = u; }
+  var btns = [].slice.call(document.querySelectorAll('button,[tabindex="0"]'));
+  var sc = [].slice.call(document.querySelectorAll('div')).filter(function (d) { var s = getComputedStyle(d); return (s.overflowY === 'auto' || s.overflowY === 'scroll') && d.scrollHeight > d.clientHeight; })[0];
+
+  /* 언어(도슨트 음성) — KO 단추를 누를 때마다 KO → EN → JA → ZH */
+  var LS = ['ko', 'en', 'ja', 'zh'], lang = 'ko';
+  try { lang = localStorage.getItem('m100_em_lang') || 'ko'; } catch (e) {}
+  var langB = btns.filter(function (b) { return / ?KO$/.test(txt(b)); })[0];
+  function langLabel() { if (!langB) return; var w = document.createTreeWalker(langB, NodeFilter.SHOW_TEXT); var n; while ((n = w.nextNode())) if (/KO|EN|JA|ZH/.test(n.textContent)) { n.textContent = n.textContent.replace(/KO|EN|JA|ZH/, lang.toUpperCase()); break; } }
+  if (langB) { langLabel(); langB.addEventListener('click', function () { lang = LS[(LS.indexOf(lang) + 1) % 4]; try { localStorage.setItem('m100_em_lang', lang); } catch (e) {} langLabel(); }); }
+
+  btns.forEach(function (b) {
+    var t = txt(b), m;
+    if ((m = t.match(/^(\d\d(?:-\d)?) .+ \d+:\d\d/)) && ID[m[1]]) return b.addEventListener('click', function () { go(ROOT + 'docent.html#' + ID[m[1]]); });
+    for (var k in EXP) if (t.slice(-k.length) === k && t.length < k.length + 12) { var u = V3 + EXP[k]; return b.addEventListener('click', (function (u) { return function () { go(u); }; })(u)); }
+    if (/^나의 수집품/.test(t)) return b.addEventListener('click', function () { go(V3 + 'exit.html'); });
+    if (t === '관람 시작하기') return b.addEventListener('click', function () { go(ROOT + 'docent.html#t01'); });
+    if (t === '3D 지도 보기') { b.style.display = 'none'; return; }
+    if (/돌려 보기$/.test(t)) { b.style.cursor = 'default'; [].forEach.call(b.querySelectorAll('*'), function (c) { if (getComputedStyle(c).position === 'absolute' && c.getBoundingClientRect().width < 160) c.style.display = 'none'; }); return; }
+  });
+  /* 맨 위 뒤로 · 프로필, 아래 스캔 단추는 비상용에선 쓸 곳이 없어 숨김 */
+  var top = btns.filter(function (b) { var r = b.getBoundingClientRect(); return r.top < 50; });
+  top.forEach(function (b) { if (b !== langB) b.style.visibility = 'hidden'; });
+  var startB = btns.filter(function (b) { return txt(b) === '관람 시작하기'; })[0];
+  if (startB && startB.previousElementSibling && startB.previousElementSibling.tagName === 'BUTTON') startB.previousElementSibling.style.display = 'none';
+
+  /* 탭(도슨트 · 체험 · 공간 안내 · 관람 정보) — 그 구역으로 스크롤 + 선택 모양 이동 */
+  var tabs = btns.filter(function (b) { return ['도슨트', '체험', '공간 안내', '관람 정보'].indexOf(txt(b)) >= 0 && b.getBoundingClientRect().height <= 50; });
+  if (tabs.length === 4 && sc) {
+    var bar = tabs[0].parentNode;
+    var pill = [].filter.call(bar.children, function (c) { return getComputedStyle(c).position === 'absolute'; })[0];
+    var lab = tabs.map(function (t) { return t.firstElementChild || t; });
+    var cOn = getComputedStyle(lab[0]).color, cOff = getComputedStyle(lab[1]).color;
+    if (pill) pill.style.transition = 'transform .25s ease';
+    var cur = 0;
+    function mark(i) { if (i === cur) return; cur = i; lab.forEach(function (l, k) { l.style.color = k === i ? cOn : cOff; }); if (pill) pill.style.transform = 'translateX(' + (tabs[i].offsetLeft - tabs[0].offsetLeft) + 'px)'; }
+    var heads = ['도슨트', '체험', '공간 안내', '관람 정보'].map(function (h, i) {
+      if (i === 0) return btns.filter(function (b) { return /^01 /.test(txt(b)); })[0];
+      return [].slice.call(sc.querySelectorAll('div')).filter(function (d) { return txt(d) === h && parseFloat(getComputedStyle(d).fontSize) >= 18; })[0];
+    });
+    var barH = bar.getBoundingClientRect().height + 24, lock = 0;
+    tabs.forEach(function (t, i) { t.addEventListener('click', function () { var h = heads[i]; if (!h) return; mark(i); lock = Date.now() + 800; var y = h.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - barH - (i === 0 ? 60 : 12); sc.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }); });
+    sc.addEventListener('scroll', function () { if (Date.now() < lock) return; var top = sc.getBoundingClientRect().top + barH + 80, k = 0; heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < top) k = i; }); mark(k); });
+  }
+})();
+
+</script>
+</body></html>
