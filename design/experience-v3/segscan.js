@@ -4,7 +4,7 @@
 //   앱 안(폰 안 묶음, file://) = 엔진을 묶음 안(design/_vendor/ort/)에서, 사이트 = CDN. 분석마다 새 그림 · 텐서를 만들지 않음(고정 버퍼), 인식 뒤 엔진을 내림
 //   openSegScan({ model, name, title, find, onFound(cutUrl, rect, teardown), onClose, lift })
 const V3 = new URL('./', import.meta.url).href;
-const ORT_CDN = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
+const ORT_CDN = '/itda-emergency/vendor/jsd/npm/onnxruntime-web@1.31.1/dist/';
 const ORT_LOCAL = new URL('../_vendor/ort/', import.meta.url).href;
 const S = 320, P = 80, NM = 32, DWELL = 800;   // 11/27 2.2초 → 1.2초(사용자: 너무 김) · 12/7 → 0.8초
 const T = (s) => (window.M100_T ? window.M100_T(s) : s);
@@ -102,7 +102,7 @@ export function openSegScan(o) {
     <svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" stroke-dasharray="176" stroke-dashoffset="176"/></svg>
     <div class="msg"><span></span></div><div class="wait">${T('카메라를 켜는 중입니다')}</div>
     ${o.pick ? `<div class="sfocus"><i></i><i></i><i></i><i></i></div><div class="card capf"><span>${T(o.foundName || '찾았습니다')}</span></div><div class="pick"><button type="button">${T('선택')}</button></div>` : ''}`;
-  if (o.pick) { el.classList.add('pickmode'); if (!document.querySelector('link[href*="Gowun+Batang"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap'; document.head.appendChild(l); } }
+  if (o.pick) { el.classList.add('pickmode'); if (!document.querySelector('link[href*="Gowun+Batang"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/itda-emergency/vendor/gfonts/c219c2d341.css'; document.head.appendChild(l); } }
   document.body.appendChild(el);
   const $ = (q) => el.querySelector(q);
   const v = $('video'), fx = $('canvas.fx'), fxx = fx.getContext('2d'), ring = $('.ring circle'), msgEl = $('.msg span'), wait = $('.wait');

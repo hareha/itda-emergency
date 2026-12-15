@@ -1,5 +1,5 @@
-@import url('https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css');
-@import url('https://cdn.jsdelivr.net/gh/fonts-archive/Freesentation/Freesentation.css');
+@import url('/itda-emergency/vendor/jsd/gh/fonts-archive/Paperlogy/Paperlogy.css');
+@import url('/itda-emergency/vendor/jsd/gh/fonts-archive/Freesentation/Freesentation.css');
 :root{
   --ink:#111111;--body:#3D3D3A;--sub:#6B6B68;--meta:#9A9A96;
   --line:#E5E4E0;--line-strong:#CFCFCA;--fill:#F5F5F3;--bg:#FFFFFF;--point:#D9672F;

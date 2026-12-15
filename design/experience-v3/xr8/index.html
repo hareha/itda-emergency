@@ -16,19 +16,19 @@
 <script src="cammap.js"></script>
 <script src="../i18n.js"></script><script src="camkick.js?v=1202b"></script>   <!-- 12/2 iOS 27 카메라 검은 화면: 엔진 영상 재생 깨우기(8th Wall 보다 먼저) -->
   <!-- 11/26 앱 언어(영 · 일 · 중) — 안내 글은 사전으로, 벽 위 대사는 아래 makeText 전에 M100_T 로 -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<link rel="stylesheet" href="/itda-emergency/vendor/gfonts/a13a773c26.css">
+<script src="/itda-emergency/vendor/jsd/npm/three@0.147.0/build/three.min.js"></script>
 <!-- 12/3 사용자: 로딩 동안 검은 화면만 — 앱은 페이지가 '다 불러와질 때'까지 검은 판으로 가리는데, 엔진(xr.js)이 그 '다 불러옴'을 몇 초씩 붙잡고 있었음.
      엔진 두 파일은 페이지가 뜬 뒤(load)에 불러옴 → 판이 바로 걷히고 '카메라를 켜는 중' 안내가 보임. 아래 boot() 는 원래대로 xrloaded 를 기다림 -->
 <script>
 window.addEventListener('load', function () {
   function add(src, attrs, done) { var e = document.createElement('script'); e.src = src; e.crossOrigin = 'anonymous'; for (var k in attrs) e.setAttribute(k, attrs[k]); if (done) e.onload = done; document.head.appendChild(e); }
-  add('https://cdn.jsdelivr.net/npm/@8thwall/xrextras@1.0.0/dist/xrextras.js', {}, function () {
-    add('https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1.0.0/dist/xr.js', { 'data-preload-chunks': 'slam' });
+  add('/itda-emergency/vendor/jsd/npm/@8thwall/xrextras@1.0.0/dist/xrextras.js', {}, function () {
+    add('/itda-emergency/vendor/jsd/npm/@8thwall/engine-binary@1.0.0/dist/xr.js', { 'data-preload-chunks': 'slam' });
   });
 });
 </script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Freesentation/Freesentation.css">   <!-- 11/30 점검: 이 화면만 글꼴을 안 불러 시스템 글꼴로 보이던 것 -->
+<link rel="stylesheet" href="/itda-emergency/vendor/jsd/gh/fonts-archive/Freesentation/Freesentation.css">   <!-- 11/30 점검: 이 화면만 글꼴을 안 불러 시스템 글꼴로 보이던 것 -->
 <style>
 html,body{margin:0;height:100%;background:#000;color:#F2EDE2;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;overflow:hidden}
 #c{position:fixed;left:0;top:0}

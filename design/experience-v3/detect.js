@@ -1,7 +1,7 @@
 // 소품 인식(입체 물체) — 학습한 물체 인식 모델(MediaPipe Object Detector, model/props.tflite)을 카메라 영상에 매 프레임 돌린다
 // 화면에 잡힌 소품마다 점선 테두리, 가운데에 가장 가까운 하나는 포커스(밝은 점선이 돌고 이름표). 0.7초 머물면 인식
 // MindAR(평면 그림)와 달리 각도·거리가 달라도 잡는다. 지금 모델은 대체 소품(공개 사진)으로 학습한 시험판 — 현장 소품으로 다시 학습하면 그대로 바뀐다
-const TV = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const TV = '/itda-emergency/vendor/jsd/npm/@mediapipe/tasks-vision@0.10.14';
 const HOLD_MS = 700;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 

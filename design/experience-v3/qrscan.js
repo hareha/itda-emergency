@@ -1,5 +1,5 @@
 // QR 스캔 — 벽 액자 옆 QR을 비추면 그 사진을 받는 화면(photo.html)으로. 카메라 화면 모양은 다른 체험과 같은 v3-cam
-const JSQR = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+const JSQR = '/itda-emergency/vendor/jsd/npm/jsqr@1.4.0/dist/jsQR.js';
 const loadJsQR = () => (window.jsQR ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = JSQR; s.onload = ok; s.onerror = no; document.head.appendChild(s); }));
 
 export function openQR({ title = '사진기 · 사진 받기', find = '액자 옆 QR을 비춰 주세요', onUrl }) {

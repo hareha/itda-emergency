@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap');   /* 11/30 체험 첫 화면 오른쪽 영문 표기 */
+@import url('/itda-emergency/vendor/gfonts/01e6f75d22.css');   /* 11/30 체험 첫 화면 오른쪽 영문 표기 */
 /* 장면 위 안내 — 패널 없이 장면이 아래로 어두워지고, 그 위에 가운데 정렬로: 비추는 동작 그림 · 한 줄 · 단추. 좌우 여백 20, 단추 52 */
 .v3-guide{--gold:#E9C77A;--cream:#FFF7EA;position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;padding:64px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(12,8,6,.97) 0,rgba(12,8,6,.95) 62%,rgba(12,8,6,.7) 84%,rgba(12,8,6,0) 100%);color:var(--cream);font-family:Freesentation,-apple-system,sans-serif;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .5s ease}
 .v3-guide *{box-sizing:border-box}
