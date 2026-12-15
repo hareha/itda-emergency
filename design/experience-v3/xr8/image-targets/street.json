@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/street_luminance.jpg",
+  "metadata": null,
+  "name": "street",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 66,
+    "width": 1540,
+    "height": 2053,
+    "isRotated": false,
+    "originalWidth": 1540,
+    "originalHeight": 2185
+  },
+  "resources": {
+    "originalImage": "street_original.jpg",
+    "croppedImage": "street_cropped.jpg",
+    "thumbnailImage": "street_thumbnail.jpg",
+    "luminanceImage": "street_luminance.jpg"
+  },
+  "created": 1795878124571,
+  "updated": 1795878124571
+}

@@ -1,0 +1,25 @@
+/* v3 모네 전시관 */
+.scan-txt small{display:none}
+
+/* 11/03: 끝 줄은 done.js 공통 — v2 단추 줄 · 연작 링크 · 출구 링크는 숨기고, 연작은 체험 더보기로 */
+.sun-acts{display:none!important}
+.sun-endrow{margin-top:16px}
+body:not(.more) .series-link{visibility:hidden!important;pointer-events:none}
+/* 출구는 끝 줄의 [다음 미션으로 · 출구]가 맡는다 — 옛 '오늘의 관람객 보기' 링크는 늘 숨김 */
+.exit-link{display:none!important}
+.paused{letter-spacing:0!important}
+
+/* 11/18 역할 줄(guide.css .v3-role) — 예전 머리글 자리를 그대로 쓰되(조명 · 몰입 때 숨김 규칙 유지) 살롱과 같은 모양으로 화면 위에 겹친다 */
+body.c5 .room .role-hd.v3-role{position:fixed;left:0;right:0;max-width:480px;margin:0 auto;z-index:1;padding-top:calc(env(safe-area-inset-top) + 76px)}   /* 11/24: 뒤로 단추 아래(다른 체험과 같은 자리) */
+body.c5 .topbar{position:relative;z-index:42;background:transparent}
+/* 조명이 켜지는 동안의 어둠(.spot, z 40) 위에 — 역할 줄이 어둠에 묻히지 않게(조명과 함께 나타난다) */
+body.c5 .room .role-hd.v3-role{z-index:41}
+body.c5.spot-on .room .role-hd.v3-role{background:none}
+
+/* 11/18: 그림 둘레 네 귀(비추기 틀)는 보이지 않게 — 자리 · 크기 계산은 그대로 쓰므로 display 대신 visibility */
+body.c5 .sun-stage .scan-frame{visibility:hidden}
+
+/* 12/2 사용자: 산업혁명과 같은 제목 효과 — v2 c5.css 의 1.4초 페이드(.role-hd > *)가 v3-role 의 '아래에서 위로'를 덮던 것 */
+body.c5 .room .role-hd.v3-role>*{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+body.c5 .room .role-hd.v3-role.in h1{transition-delay:.15s}
+body.c5 .room .role-hd.v3-role.in .lead{transition-delay:.6s}

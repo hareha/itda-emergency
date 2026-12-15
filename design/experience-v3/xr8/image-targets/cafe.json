@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/cafe_luminance.jpg",
+  "metadata": null,
+  "name": "cafe",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 197,
+    "width": 1505,
+    "height": 2007,
+    "isRotated": true,
+    "originalWidth": 1505,
+    "originalHeight": 2400
+  },
+  "resources": {
+    "originalImage": "cafe_original.jpg",
+    "croppedImage": "cafe_cropped.jpg",
+    "thumbnailImage": "cafe_thumbnail.jpg",
+    "luminanceImage": "cafe_luminance.jpg"
+  },
+  "created": 1795598580926,
+  "updated": 1795598580926
+}

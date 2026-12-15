@@ -1,0 +1,54 @@
+/* v3 살롱 — 벽에 선 뒤: 아래에서 올라오는 안내 · 왼쪽 위 목록으로. 입장 중에는 숨긴다 */
+.hub-back{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:9;width:36px;height:36px;display:grid;place-items:center;color:#FFF7EA;opacity:0;pointer-events:none;transition:opacity .4s}
+.hub-back svg{width:22px;height:22px}
+.hub-back{display:none!important}   /* 11/28 뒤로는 공통 막대의 '<' 하나만(겹치던 것) */
+.stage[data-mode="wall"] .role{padding-top:calc(var(--safe-t) + 64px)}   /* 11/24: 뒤로 단추 아래 단독 줄 · 글은 왼쪽 여백에(다른 체험과 같은 자리) */
+.role h1{margin-top:4px}
+.role .lead{margin-top:12px}
+
+/* 찾은 뒤에는 v2 의 메달 연출을 그대로 쓴다. 그림 앞 단추와 관람객 비율은 쓰지 않는다 */
+body:not(.pick) .stage .dock,body:not(.pick) .stage .gest{display:none!important}
+.stage #back2{display:grid!important;opacity:1!important;pointer-events:auto!important}   /* 11/28 뒤로 단추는 다른 체험 첫 화면과 같이 늘 보임(벽 화면에서는 체험 밖으로) */
+/* 11/03: 벽 전체를 비춘 뒤(body.pick) 화면의 벽에서 고른다 — 그림 앞 단추를 다시 쓴다 */
+.wr-b{margin-top:10px;font-size:15px;line-height:1.6;white-space:pre-line;color:var(--ink-2,#555)}
+#s3 .res-btns{display:block;padding-top:34px;background:linear-gradient(180deg,rgba(23,8,6,0),rgba(23,8,6,.97) 30px,#170806 56px)}
+#s3 .res-btns .v3-end{--ve-fill:#E2B565;--ve-on:#2A1806;--ve-ink:#F3DDB0}
+#s3 .res-scroll{padding-bottom:calc(250px + var(--safe-b))}
+.res-split,.res-links,#s3 .res-top{display:none!important}
+.res-line.plan{white-space:pre-line}
+.res-verdict{margin:14px 20px 0;padding:12px 14px;border-left:3px solid #E9C77A;font-size:15px;line-height:1.55;color:rgba(255,247,234,.9);white-space:pre-line}
+.res-after{margin:14px 20px 0;font-size:14px;line-height:1.55;color:rgba(255,247,234,.65);white-space:pre-line}
+/* 작은 폰: 안내 위로 벽이 작아지면 이름표끼리 겹친다 — 이름표를 뺀다 */
+@media (max-height:700px){.stage[data-mode="wall"] .labels{opacity:0!important}}
+/* 11/04: 오답 시트 — 틀렸다는 것을 먼저 */
+.wr-k{margin:2px 0 4px;font-size:13px;font-weight:700;color:#C0533A}
+/* 글자 링크에 밑줄 금지 — 살롱의 기준은 금색 글자 + 꺾쇠 */
+.crit-link{text-decoration:none!important;display:inline-flex;align-items:center;gap:3px}
+.crit-link::after{content:"";width:5px;height:5px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg)}
+/* 결과 머리말: 한글 자간 · 양옆 장식 선 빼기 */
+.res-kick{letter-spacing:0!important}
+.res-kick::before,.res-kick::after{display:none!important}
+/* 11/06: 메달 빼기 — 그림 앞 단추의 메달 아이콘도 숨긴다 */
+#awardMedal{display:none!important}
+
+/* 11/17 한 줄 다섯 점: 이름표는 액자 폭 안에서 줄바꿈 */
+#labels .lb { white-space: normal; word-break: keep-all; }
+#labels .lb b { font-size: 14.5px; line-height: 1.3; font-weight: 700; }   /* 11/24 크게(예전 11px) */
+#labels .lb small { font-size: 12px; line-height: 1.35; margin-top: 2px; }   /* 예전 9px */
+/* 고르는 화면(2 · 1 · 2): 뒤 채움 그림 위에서도 이름표가 읽히게 어두운 받침 */
+/* 11/24 이름표 = 받침 없이 글자만(박물관 캡션) — 위에 짧은 금색 선 · 흰 제목 · 금빛 화가. 그림자로만 또렷하게 */
+body.pick #labels .lb { background: none; padding: 8px 2px 0; box-sizing: border-box;
+  text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 10px rgba(0,0,0,.85), 0 0 22px rgba(0,0,0,.6); }
+body.pick #labels .lb::before { content: ''; display: block; width: 22px; height: 2px; margin: 0 auto 6px; background: #D9B460; border-radius: 1px; box-shadow: 0 0 6px rgba(0,0,0,.6); }
+body.pick #labels .lb b { color: #FFF6E2; }
+body.pick #labels .lb small { color: #E3C27A; }
+
+/* 11/24 키 작은 화면: 이름표가 아래 그림에 닿지 않게 한 단계 작게 · 촘촘하게 */
+@media (max-height: 780px) {
+  #labels .lb b { font-size: 14px; }
+  #labels .lb small { font-size: 11.5px; margin-top: 1px; }
+  body.pick #labels .lb { padding-top: 6px; }
+}
+
+/* 11/24 위 제목 영역: 맨 위에서 아래로 진한 벽색이 옅어지는 그늘(상자 대신) — 제목 뒤 그림이 비치지 않게 */
+.role { background: linear-gradient(180deg, rgba(24,9,7,.96) 0%, rgba(24,9,7,.9) 45%, rgba(24,9,7,.6) 72%, rgba(24,9,7,.25) 88%, rgba(24,9,7,0) 100%); padding-bottom: 64px !important; }

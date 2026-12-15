@@ -1,0 +1,78 @@
+/* 출구 시안 E — 큰 선택(한 화면씩) → 작은 선택(흰 쟁반, 작게) → 가져가는 것. 검정 · 흰 · 주황 한 색(내 점과 내 비율만). 한글 자간 0 */
+html { background: #121110; }
+body.xe { background: #121110; color: #fff; height: 100dvh; overflow: hidden; }
+body.xe h1, body.xe h2, body.xe h3, body.xe .btn { letter-spacing: 0; }
+
+/* 덱 — 평범한 세로 스크롤(스냅 · 자동 넘김 없음) */
+.xe-deck { position: fixed; inset: 0; max-width: 480px; margin: 0 auto; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.xe-deck::-webkit-scrollbar { display: none; }
+.xe-deck .vsw-row { padding-bottom: 4px; }
+
+/* 출구는 늘 멈춘 화면 — 차례로 드러나지 않고 처음부터 그 자리에 */
+.rv { opacity: 1; transform: none; }
+
+/* ── 큰 선택 한 장 — 한 화면 안에 질문 · 물건 · 내 선택 · 그때와 오늘 */
+.xe-ch { position: relative; display: flex; flex-direction: column; padding: 28px 22px 72px; }
+.xe-ch + .xe-ch { border-top: 1px solid rgba(255,255,255,.08); padding-top: 56px; }
+.xe-room { font-family: var(--display); font-weight: 600; font-size: 13px; color: rgba(255,255,255,.5); }
+.xe-room .ex { margin-left: 6px; font-family: var(--body); font-weight: 500; font-size: 11px; color: rgba(255,255,255,.4); }
+.xe-q { margin-top: 10px; font-size: 26px; line-height: 1.32; color: #fff; }
+
+/* 그 방의 물건 — C1: 칼럼의 두 포스터(재현), 내 쪽만 또렷이 / C4: 고른 쪽 얼굴 다섯(그림이면 금박 액자, 사진이면 카르트 드 비지트) */
+.xe-obj { flex: none; display: flex; justify-content: center; align-items: flex-end; margin-top: 30px; }
+.xe-obj.posters { gap: 18px; }
+.xe-obj.posters .x-poster { --s: 112px; box-shadow: 0 18px 36px rgba(0,0,0,.55); }
+.xe-obj.posters .x-poster:not(.me) { opacity: .32; transform: scale(.88); transform-origin: 50% 100%; }
+.xe-obj.posters .x-poster.me { transform: rotate(-2deg); }
+.xe-obj.faces { gap: 8px; }
+.xe-obj.faces .fc { flex: 1; max-width: 62px; aspect-ratio: 4 / 5; position: relative; box-shadow: 0 12px 22px rgba(0,0,0,.5); }
+.xe-obj.faces .fc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xe-obj.faces.paint .fc { padding: 4px; background: linear-gradient(135deg, #B08A45, #6A4D22 45%, #C4A158 70%, #4A3518); }
+.xe-obj.faces.photo .fc { padding: 4px 4px 11px; background: #E6DBC1; }
+.xe-obj.faces .fc:nth-child(odd) { transform: translateY(-10px); }
+
+/* 내 선택 — 가장 크게 */
+.xe-me { flex: none; margin-top: 30px; }
+.xe-me-lb { font-family: var(--display); font-weight: 600; font-size: 14px; color: rgba(255,255,255,.55); }
+.xe-me-v { margin-top: 4px; font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1.1; color: #fff; }
+.xe-me-sub { margin-top: 8px; font-size: 15px; color: rgba(255,255,255,.62); }
+.xe-me-sub .ex { margin-left: 6px; font-size: 12px; color: rgba(255,255,255,.4); }
+
+/* 1874 ↔ 오늘 — 결론 한 문장 → 같은 눈금의 가로 막대(왼쪽 · 오른쪽 순서는 두 줄 모두 같음) → 근거 작은 글자. 막대 · 숫자는 처음부터 최종값(exit-e-fx.css) */
+.xe-cmp { flex: none; margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.22); }
+.xe-hl { margin: 0; font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.45; color: #fff; word-break: keep-all; }
+.xe-basis { list-style: none; margin: 14px 0 0; padding: 0; font-size: 11px; line-height: 1.55; color: rgba(255,255,255,.4); word-break: keep-all; }
+.xe-basis li + li { margin-top: 1px; }
+.xe-basis li:last-child:not(:first-child) { color: rgba(255,255,255,.3); }
+.xe-note { margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
+.xe-rl { font-family: var(--display); font-weight: 600; font-size: 12.5px; color: rgba(255,255,255,.5); }
+.xe-then-line { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.86); }
+.xe-then-line + .xe-then-line { color: rgba(255,255,255,.6); }
+.xe-src { margin-top: 8px; font-size: 11px; line-height: 1.4; color: rgba(255,255,255,.34); }
+
+/* ── 작은 선택 · 가져가는 것 — 흰 쟁반(작게) */
+.xe-end { position: relative; padding-top: 28px; display: flex; flex-direction: column; }
+.xe-sheet { flex: 1; background: #fff; color: var(--ink); border-radius: 18px 18px 0 0; padding: 26px 20px 34px; }
+/* 가져가는 것 — 탁자(exit-keep.css) */
+.xe-keep { position: relative; background: #121110; }
+.xe-sec-hd { font-size: 20px; }
+
+.xe-minor { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.xe-mc { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.xe-mc .th { position: relative; height: 104px; overflow: hidden; background: #E9E7E2; display: grid; place-items: center; }
+.xe-mc .th.medal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.xe-mc .th .x-medal { position: absolute; right: 10px; bottom: 10px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F6DE96, #E7C46C 45%, #B98C2E); box-shadow: 0 0 0 1.5px #3B2A12 inset, 0 2px 4px rgba(0,0,0,.4); }
+.xe-mc .th.trip .pc { position: absolute; left: 12%; right: 12%; bottom: 10px; height: 54%; object-fit: cover; width: 76%; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+.xe-mc .th.trip .tk { position: absolute; left: 9%; top: 12px; width: 70%; height: auto; transform: rotate(-5deg); box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.xe-mc .tx { padding: 10px 11px 12px; display: grid; gap: 3px; align-content: start; }
+.xe-mc .tx small { font-family: var(--display); font-weight: 600; font-size: 12px; color: var(--dim); }
+.xe-mc .tx b { font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.3; }
+.xe-mc .tx span { margin-top: 4px; font-size: 13px; color: #4A4A47; }
+.xe-mc .tx span em { font-style: normal; font-weight: 700; color: #B4501F; }
+
+@media (max-height: 700px) {
+  .xe-q { font-size: 22px; }
+  .xe-obj { margin-top: 20px; } .xe-obj.posters .x-poster { --s: 92px; } .xe-obj.faces .fc { max-width: 52px; }
+  .xe-me { margin-top: 22px; } .xe-me-v { font-size: 36px; }
+  .xe-cmp { margin-top: 22px; } .xe-hl { font-size: 17.5px; }
+}

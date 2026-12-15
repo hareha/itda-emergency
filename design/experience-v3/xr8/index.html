@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>사람들의 대화 · 시민사회</title>
+<!-- 11/25 시민사회 꺾인 벽 — 8th Wall 엔진(배포용 바이너리, SLAM 포함) 시험. 그림을 한 번 인식하면 공간에 고정돼 손을 움직여도 붙어 있게
+     면마다 각자 인식(카페 · 박람회 거리), 90도 계산 없음. 카페 = 영상, 거리 = 영상 없음
+     대사 = 기획서 260928 그대로, 11/25: 화면 위 상자가 아니라 그림 벽 위(그 인물 머리 위)에 글자가 한 자씩 스르륵 써지는 AR 글(벽과 같은 원근) — 화면 가운데에 가장 가까운 인물 하나만
+     화면 채우기 · 권한 · 오류 = 공식 XRExtras(FullWindowCanvas · Loading · RuntimeError)
+     타깃 = tools/xr8/make_targets.mjs(공식 image-target-cli) → ./image-targets/*.json
+     11/25 티 안 나게: (1) 움직이는 부분만 덮기 — 영상 화소가 첫 장면(*_ref.jpg)과 달라진 곳만 보이고 나머지는 카메라에 비친 실제 그림
+                     (2) 실시간 색 맞춤 — 카메라 화소(CameraPixelArray)를 원본 그림 같은 자리와 비교해 영상 밝기 · 대비 · 색을 맞춤 (3) 카메라 같은 흐림 · 잡티 조금
+     ?rot=1 · ?rot=-1 : 영상을 90° 돌려 보기(점검용, 기본 0) · ?debug=1 : 판을 붉게 + 상태 · ?noslam=1 : 공간 고정 끄기(점검용) -->
+<script src="cammap.js"></script>
+<script src="../i18n.js"></script><script src="camkick.js?v=1202b"></script>   <!-- 12/2 iOS 27 카메라 검은 화면: 엔진 영상 재생 깨우기(8th Wall 보다 먼저) -->
+  <!-- 11/26 앱 언어(영 · 일 · 중) — 안내 글은 사전으로, 벽 위 대사는 아래 makeText 전에 M100_T 로 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<!-- 12/3 사용자: 로딩 동안 검은 화면만 — 앱은 페이지가 '다 불러와질 때'까지 검은 판으로 가리는데, 엔진(xr.js)이 그 '다 불러옴'을 몇 초씩 붙잡고 있었음.
+     엔진 두 파일은 페이지가 뜬 뒤(load)에 불러옴 → 판이 바로 걷히고 '카메라를 켜는 중' 안내가 보임. 아래 boot() 는 원래대로 xrloaded 를 기다림 -->
+<script>
+window.addEventListener('load', function () {
+  function add(src, attrs, done) { var e = document.createElement('script'); e.src = src; e.crossOrigin = 'anonymous'; for (var k in attrs) e.setAttribute(k, attrs[k]); if (done) e.onload = done; document.head.appendChild(e); }
+  add('https://cdn.jsdelivr.net/npm/@8thwall/xrextras@1.0.0/dist/xrextras.js', {}, function () {
+    add('https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1.0.0/dist/xr.js', { 'data-preload-chunks': 'slam' });
+  });
+});
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Freesentation/Freesentation.css">   <!-- 11/30 점검: 이 화면만 글꼴을 안 불러 시스템 글꼴로 보이던 것 -->
+<style>
+html,body{margin:0;height:100%;background:#000;color:#F2EDE2;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;overflow:hidden}
+#c{position:fixed;left:0;top:0}
+.start{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 32px;text-align:center;background:#0E0C0A}   /* 11/28 체험 카메라 공통 로딩 화면(위 막대는 그대로 보임) */
+.start .spin{width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2.5px solid rgba(242,237,226,.14);border-top-color:#E9C77B;animation:m100spin .9s linear infinite}
+@keyframes m100spin{to{transform:rotate(360deg)}}
+.start p{margin:0;color:rgba(242,237,226,.72);font-size:15px;line-height:1.5;white-space:pre-line;word-break:keep-all}
+.start #err:empty{display:none}
+.start button{min-height:56px;box-sizing:border-box;padding:0 28px;border:0;border-radius:12px;background:#F2EDE2;color:#141210;font:700 17px Freesentation,sans-serif}
+.start.fail .spin{display:none}
+.hint{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 32px);text-align:center;z-index:5;pointer-events:none}   /* 11/28 체험 카메라 화면 공통 아래 안내 줄 */
+.hint span{display:inline-block;max-width:100%;box-sizing:border-box;padding:10px 18px;border-radius:20px;background:rgba(20,16,13,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:15px;font-weight:500;line-height:1.45;white-space:pre-line;word-break:keep-all}
+#dbg{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top));font:12px/1.4 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:8px;white-space:pre;z-index:6}
+.xbar{position:fixed;left:0;right:0;top:0;z-index:30;box-sizing:border-box;height:calc(52px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;color:#fff;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0))}   /* 11/28 체험 화면 공통 위 막대 */
+.xbar button{width:40px;height:40px;padding:0;margin:0;border:0;border-radius:20px;background:none;color:inherit;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.xbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xbar b{text-align:center;font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.backbar{position:fixed;left:0;right:0;bottom:0;z-index:31;padding:16px 20px calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none}   /* 12/3 사용자: 다른 스캔 화면 아래 단추(.pick)와 같은 모양 */
+.backbar button{pointer-events:auto;width:100%;max-width:400px;box-sizing:border-box;min-height:56px;border:0;border-radius:12px;background:#F2EDE2;color:#141210;font:700 17px Freesentation,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+.backbar button:active{opacity:.85}
+.hint{bottom:calc(env(safe-area-inset-bottom,0px) + 106px)!important}   /* 아래 단추 위로 */
+.credit{position:fixed;right:8px;bottom:calc(6px + env(safe-area-inset-bottom));font-size:9px;color:rgba(255,255,255,.45);z-index:5}
+.credit a{color:inherit}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="start" id="start"><i class="spin"></i><p id="lead">카메라를 켜는 중입니다</p><p id="err"></p><button type="button" id="go" hidden>다시 시도</button></div>
+<script>/* 12/3 뼈대(카메라를 켜는 중 안내)가 그려지면 앱에 알림 — 앱이 덮개를 바로 걷음(예전 앱은 이 신호를 무시) */try{requestAnimationFrame(function(){try{if(window.ReactNativeWebView)window.ReactNativeWebView.postMessage(JSON.stringify({type:"painted"}))}catch(e){}})}catch(e){}</script>
+<div class="xbar"><button type="button" id="close" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15.375 5.25L8.625 12l6.75 6.75" style="stroke-width:2.25"/></svg></button><b>시민사회</b><span></span></div>
+<div class="backbar"><button type="button" id="back2">돌아가기</button></div>
+<div class="hint" id="hint" hidden><span>카페 벽과 만국박람회 벽을 비춰 주세요</span></div>
+<div id="dbg" hidden></div>
+<!-- 11/26 화면 아래 엔진 표기(8th Wall Engine © Niantic Spatial · XR Engine License) 뺌(사용자 지시) — 라이선스 고지는 앱 정보 화면 쪽으로 -->
+<script>
+// 11/26 앱 · 웹에서 나가기 — 앱(웹뷰)은 체험 화면을 닫고, 웹은 뒤로
+document.getElementById('back2').addEventListener('click', function () { document.getElementById('close').click(); });
+try { if (window.M100_T) document.getElementById('back2').textContent = window.M100_T('돌아가기'); } catch (e) {}
+document.getElementById('close').addEventListener('click', function () { if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'close' })); else if (history.length > 1) history.back(); else location.href = 'https://app.it-ta.com/exhibition/monet100'; });
+(function () {
+  var q = new URLSearchParams(location.search), DEBUG = q.has('debug'), ROT = q.has('rot') ? +q.get('rot') || 0 : 0,   // 11/25 폰 확인: 돌린 타깃도 엔진이 원래(가로) 방향으로 알려 줌 → 돌리지 않음(0). 점검용 ?rot=1 · ?rot=-1
+      SLAM = q.has('slam');   // 11/26: 기본 끔 — 켜면 아이폰이 '동작 및 방향 접근' 허락 창을 띄우고 첫 터치가 필요해서(시작 단추). 그림 인식만으로도 매 장면 벽에 붙음
+  // 11/25 최종 그림(미술팀 261117) — 카페 = 실내(가로), 박람회 거리 = 세로. 인식은 가운데 3:4 만 쓰므로 판을 그림 전체 크기로 늘림(FULL)
+  //   대사는 기술 점검용 자리 채움(기획서 260928 대사) — 최종 원고 · 인물 자리를 받으면 바꿈. 영상은 최종 그림으로 새로 만들어야 해서 지금은 없음(글만)
+  var ROTATED = { cafe: true, street: false, cafe3: false }, FULL = { cafe: [2400 / 2007, 1], street: [1, 2185 / 2053], cafe3: [1387 / 1200, 1], cafe1: [1050 / 882, 1], cafe2: [1, 2064 / 1227] };   /* 11/29 정면 사진 타깃(유리 안 전체 → 엔진이 가운데 3:4 만 씀) */
+  ROTATED.cafe1 = false; ROTATED.cafe2 = false;
+  // 11/27 현장: 카페 그림 앞에 창문 벽체 — 창 안(그림 오른쪽 위)만 보여 카페 전체 인식이 안 됨 → 창 안 장면을 따로 인식(cafe3 = 사용자 현장 사진, tools/xr8/make_cafe3_target.mjs)
+  //   영상 = 3번 구간을 창 모양에 맞춘 cafe3_turns.mp4, 대사는 화면에서. 글 폭은 창이 좁아 그림 폭의 절반(TW)
+  var ALLSAY = { cafe1: true, cafe2: true, cafe3: true };
+  var SEQ = { street: true };   /* 12/2 사용자: 박람회 대사 세 개가 제대로 안 나옴 — 11/28 글 없는 영상(street_lit)으로 바꾼 뒤 화면 대사가 빠져 있었음. 영상 한 바퀴(4.5초)마다 세 사람이 차례로 */   // 11/29 카페 창: 보이면 대사가 이미 다 떠 있음(박람회는 가운데 사람 한 명씩)
+  var TW = { cafe: 0.24, street: 0.28, cafe3: 0.45, cafe1: 0.562, cafe2: 0.693 }, WRAP = { cafe2: 0.62, street: 0.667 }, MAXK = { street: 1.4 };   /* 12/2 사용자: 박람회 글이 작음 — 글자 크기 0.42(=0.28/0.667, 처음 0.24 의 1.75배), 세 대사가 함께 떠도 안 겹치게 폭 0.28 로 나란히 · 멀리서 키우는 것도 1.4배까지 */   /* 12/2 사용자: 자막이 작음 — 최소 오른쪽 창 크기. 그림 px 로 잰 글 폭(오른쪽 창 275 · 왼쪽 237 · 문 200)을 오른쪽 창 기준 ×1.1 로 맞춤. 문 창은 좁아 줄을 짧게(WRAP) 해서 글자만 키움 · 박람회 0.24 → 0.30 */   /* 11/29 문 창 대사가 작아 거의 안 보이던 것 — 키움(유리 폭 안) */   // cafe3 판이 창틀까지 커진 만큼 줄임(글 크기 그대로)
+  var ALIAS = { cafe3a1: 'cafe3', cafe3a2: 'cafe3', cafe3a3: 'cafe3', cafe3a4: 'cafe3', cafe1a: 'cafe1', cafe1b: 'cafe1', cafe2a: 'cafe2', cafe2b: 'cafe2' }, lock = {};
+  var HEADS = {
+    cafe: [
+      { x: 0.108, y: 0.50, t: '아카데미 살롱의 기준은 너무 낡았어. 세상이 바뀌었는데, 언제까지 그런 그림만 그리라는 거야?' },
+      { x: 0.455, y: 0.50, t: '마네가 또 살롱에서 논란이 됐다며? 난 그 사람 그림이 뭐가 문제인지 도통 모르겠어.' },
+      { x: 0.955, y: 0.53, t: '그런데 말이야, 우리끼리 전시회를 연다고 누가 봐주기나 할까? 살롱 없이 팔리긴 할까?' }],
+    // 11/29 왼쪽 창 · 문 창 대사 = 11/25 카페 전체 그림의 왼쪽 · 가운데 테이블 대사(판 기준 자리, 머리 꼭대기)
+    cafe1: [{ x: 0.52, y: 0.70, t: '아카데미 살롱의 기준은 너무 낡았어. 세상이 바뀌었는데, 언제까지 그런 그림만 그리라는 거야?' }],
+    cafe2: [{ x: 0.50, y: 0.62, t: '마네가 또 살롱에서 논란이 됐다며? 난 그 사람 그림이 뭐가 문제인지 도통 모르겠어.' }],
+    cafe3: [   // 창 안 오른쪽 모자 쓴 사람(창 폭 안에 들게 글 가운데를 0.75 로)
+      { x: 0.6896, y: 0.625, t: '그런데 말이야, 우리끼리 전시회를 연다고 누가 봐주기나 할까? 살롱 없이 팔리긴 할까?' }],   // 11/28 판이 창틀까지 커져 판 기준 자리로(창 안 0.75 · 0.66)
+    street: [   // 11/29 판 = 연석 위(원본 0~2185줄) 기준 자리
+      { x: 0.615, y: 0.500, ax: 0.78, ay: 0.46, t: '박람회 참가국이 42개국 이라고? 이걸 다 보려면 며칠은 걸리겠어.' },   /* ax · ay = 글 아래 가운데(12/2 세 대사가 함께 떠서 나란히 놓음) */
+      { x: 0.23, y: 0.467, ax: 0.20, ay: 0.445, t: '그 동양 전시관 가 봤어요? 그림이 너무 특이하고 신기해요' },
+      { x: 0.40, y: 0.428, ax: 0.49, ay: 0.405, t: '이런건 귀족들이나 보는 줄 알았는데 말야. 세상이 많이 변했어.' }],   /* 12/2 클라이언트 수정 안내 06: 대사 = 원문 그대로(박람회 3명 — 네 번째 '예전엔 다들 비슷하게…' 뺌) */
+  };
+  // 붙음 시험용 영상(tools/xr8/make_text_video.py): 그림은 멈춘 채 머리 위 대사만 한 글자씩 — '달라진 곳만 덮기'라 글자만 보인다. ref = 첫 장면(글 없음)
+  var VIDEO = { cafe: q.get('v') === 'all' ? { src: 'cafe_live.mp4', ref: 'cafe_live_ref.jpg', px: [1600, 1004] } : { src: 'cafe_turns.mp4', ref: 'cafe_turns_ref.jpg', px: [1600, 1004], full: true }   /* 11/25 기본 = 말하는 테이블만 그 대사 6초 동안 움직임(총 18초) · ?v=all = 전체가 움직임 */, street: { src: 'street_lit.mp4?v=1129n' /* 11/29 밤 같은 이름이면 앱 안 브라우저가 예전 영상을 그대로 씀 — 바꿀 때마다 v 올림 */, ref: 'street_lit_ref.jpg', px: [864, 1226], toneRef: 'street_tone_ref.jpg', seam: { u: [0.06, 0.38], v: [1.002, 1.013], R: [1.171, 1.195, 1.197], T: [159.8, 123.9, 107.9] } /* 11/30 사용자: 아래 실제 벽과 여전히 차이 — 고정 보정(tools/xr8/grade_street_field.py, 11/29 폰 화면 한 장 기준)은 카메라 노출이 바뀌면 어긋남 → 영상 바로 아래(연석 윗선 아래 왼쪽) 실제 벽을 카메라에서 0.25초마다 읽어, 영상 이음선 위 색(T, 영상 파일 값)이 그 벽 × 현장 사진의 위/아래 비(R)가 되게 채널별 배율만 맞춤(예전 실시간 맞춤은 벽 전체를 사진과 비교해 영상을 1.25배쯤 밝게 만들던 것) */,   /* 11/29 사용자: 아래 실제 벽과 색 차이 → 카메라 화면 ↔ 현장 사진(gen/expo/photo_rect.jpg 0~2185줄)으로 실시간 맞춤 · 아래는 연석 윗선(2185줄) 일직선 — 연석 모양 자르기 되돌림 */ ownText: true, full: true, mask: 'street_mask.png' },   /* 11/28 새 Veo 영상 전체를 덮되 현장 사진(사용자 11/28)으로 가공: 벽 조명 · 색을 입히고(street_lit) 앞을 가리는 천장 턱 · 기둥 · 카페 벽체와 차양 · 연석은 비움(street_mask) — 가장자리 흐림 없이 그림 테두리에 맞춤 · 대사는 화면에서 */
+    // 11/27 현장 창문(카페 그림 오른쪽 위 x 0.68–0.91 · y 0.24–0.65, 특징점 185개로 맞춤) — 3번 구간(12–18초)만 창문 모양에 맞게 펴서 얹음. 영상에 박힌 글은 지우고(인물만 움직임) 대사는 화면에서 따로 씀(ownText)
+    // 11/28 카페 창 = 새 Veo 영상(반사 없는 원본에서)에 현장 사진 창살을 구워 넣은 것 — 사용자: 해돋이처럼 영상 전체를 창에 덮음(달라진 곳만 얹으면 실제 창살이 가려져 사라져 보임)
+    //   (같은 날 시험한 '창 전체 덮기 + 창살 깊이 계산'(glass)은 판이 떠 보여 안 씀 — liveMat 의 uGlass 코드는 남겨 둠)
+    // 11/28 사용자: 창틀 안쪽(그림 면)에 영상을 깔면 상이 뒤에 맺혀 실제 창틀 끝자락과 어긋남 → 창틀까지 덮는 판을 창틀 깊이에 띄움
+    //   영상 = 정면 현장 사진(004)의 창틀 · 둘레 + 안쪽은 창살 구운 영상(cafe3_framed.mp4, 창 영역의 1.319 × 1.28 배), 바깥 4% 는 벽에 스며들게(cafe3_framed_edge.png)
+    //   front = { depth: 그림보다 앞(창 폭 단위, 현장 사진 12장 시차 0.151), ext: 창 영역 대비 판 크기, k: 그 깊이에서의 크기(정면 카메라 거리 기준 1/1.084) }
+    // 11/28 왼쪽 창(cafe1) · 가운데 문 창(cafe2) — 오른쪽 창과 같은 방식: 11/25 전체 벽 영상(글 없는 원본, tools/xr8/gen/cafe_veo31fast_6s_v4cycle.mp4)을 창 자리대로 자르고
+    //   현장 영상(11/28 23:46) 정면 프레임의 유리 + 얇은 창틀(왼쪽은 창살도)을 입혀 그 영상 시차로 잰 창틀 깊이(문 74.5 · 왼쪽 94.3, 원본 그림 px)에 띄움 — tools/xr8/make_cafe12.py. off = 판 가운데가 유리 가운데에서 벗어난 만큼(유리 크기 단위, 아래 +)
+    // 11/29 사용자: 회전 영상으로 맞추면 틀어짐 → 영상 생성용으로 준 정면 사진 한 장씩만 기준(오른쪽 창과 같은 방식) — tools/xr8/make_cafe12_front.py
+    //   타깃 = 그 사진을 그림 좌표로 편 유리 안 · 판 = 같은 사진의 창틀 + 둘레, 유리 안(창살 빼고)만 생성 영상 · 깊이 = 창틀 시차(왼쪽 94.3 · 문 74.5 그림 px) · k · off = 사진 찍은 카메라 자리 기준
+    cafe1: { src: 'cafe1_framed.mp4', ref: 'cafe1_framed_ref.jpg', px: [1198, 1324], ownText: true, full: true, mask: 'cafe1_edge.png', front: { depth: 0.1796, ext: [1.141, 1.1259], k: 0.8984, off: [0.0423, 0.0018] } },
+    cafe2: { occl: true /* 11/30 사용자: 가운데(문) 창이 자꾸 틀어짐 — 정면 사진으로 시험해도 그린 창틀 판이 실제 창틀과 어긋나 창틀이 두 겹(사진 자세 추정 · 깊이 크기 맞춤 오차) → 창틀은 그리지 않고 실제 창틀이 보이게: 영상은 그림 면(유리 안)에만, 창틀 앞면 · 안쪽 옆면은 보이지 않는 가림막(깊이만)으로 영상을 가림 */, src: 'cafe2_framed.mp4', ref: 'cafe2_framed_ref.jpg', px: [600, 1176], ownText: true, full: true, mask: 'cafe2_edge.png', split: [35 / 300, 1 - 552 / 588, 265 / 300, 1 - 36 / 588], front: { depth: 0.3239, ext: [1.3043, 1.1395], k: 0.902, off: [-0.004, -0.0063] } },
+    cafe3: { src: 'cafe3_framed.mp4', ref: 'cafe3_framed_ref.jpg', px: [900, 1008], ownText: true, full: true, mask: 'cafe3_framed_edge.png',
+      front: { depth: 0.151, ext: [1829 / 1387, 2048 / 1600], k: 0.922 } } };
+  var $ = function (id) { return document.getElementById(id); };
+  var videos = {};
+  delete VIDEO.cafe;   /* 11/29 카페 전체 그림 타깃은 안 씀 — 그 영상(5.6MB)을 받지 않게 */
+  Object.keys(VIDEO).forEach(function (k) { var v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, crossOrigin: 'anonymous', preload: 'metadata', src: VIDEO[k].src }); v.setAttribute('playsinline', ''); videos[k] = v; });
+  var faces = {}, seen = {}, dbg = {}, camera = null, v3 = null, curHead = null, cand = null, candAt = 0;
+
+  // ── (1)(3) 움직이는 부분만 · 색 맞춤 · 카메라 같은 흐림/잡티
+  var TONE = {}, UU = {};
+  function liveMat(k) {
+    var V = VIDEO[k], vt = new THREE.VideoTexture(videos[k]), ref = new THREE.TextureLoader().load(V.ref); ref.minFilter = THREE.LinearFilter;
+    TONE[k] = { gain: new THREE.Vector3(1, 1, 1), off: new THREE.Vector3(0, 0, 0) };
+    var U = UU[k] = { uVid: { value: vt }, uRef: { value: ref }, uGain: { value: TONE[k].gain }, uOff: { value: TONE[k].off }, uTexel: { value: new THREE.Vector2(1 / V.px[0], 1 / V.px[1]) }, uTime: { value: 0 }, uDbg: { value: DEBUG ? 1 : 0 }, uFull: { value: V.full ? 1 : 0 },
+      uBars: { value: V.bars ? new THREE.Vector4(V.bars[0], V.bars[1], 1 - V.bars[3], 1 - V.bars[2]) : new THREE.Vector4(-1, -1, -1, -1) },
+      uGlass: { value: V.glass ? new THREE.Vector4(V.glass.depth, V.glass.open, V.glass.bscale, V.glass.alpha) : new THREE.Vector4(0, 0, 1, 1) }, uCam: { value: new THREE.Vector3(0, 0, 2) }, uVis: { value: 0 }, uLive: { value: 0 }, uHasMask: { value: V.mask ? 1 : 0 }, uMask: { value: V.mask ? new THREE.TextureLoader().load(V.mask) : null },
+      uBarTex: { value: V.glass && V.glass.bars ? new THREE.TextureLoader().load(V.glass.bars) : null }, uBarOn: { value: V.glass && V.glass.bars ? 1 : 0 }, uUV: { value: new THREE.Vector4(0, 0, 1, 1) }, uHole: { value: new THREE.Vector4(-1, -1, -1, -1) }, uNoEdge: { value: 0 } };
+    if (V.split) U.uHole.value.set(V.split[0], V.split[1], V.split[2], V.split[3]);   /* 11/29 두 겹: 바깥 판(창틀 깊이)은 유리 자리를 뚫음 */
+    if (U.uBarTex.value) U.uBarTex.value.minFilter = THREE.LinearFilter;
+    return new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false,
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'uniform sampler2D uVid, uRef, uBarTex; uniform vec3 uGain, uOff, uCam; uniform vec2 uTexel; uniform float uTime, uDbg, uFull, uVis, uHasMask, uBarOn, uLive, uNoEdge; uniform sampler2D uMask; uniform vec4 uBars, uGlass, uUV, uHole; varying vec2 vUv;',
+        'float df(vec2 p){ return length(texture2D(uVid, p).rgb - texture2D(uRef, p).rgb); }',
+        'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+        'void main(){',
+        '  vec2 uv = mix(uUV.xy, uUV.zw, vUv);',   /* 11/29 안쪽 판은 영상의 유리 자리만 */
+        '  vec2 o = uTexel * 3.0;',
+        '  float d = max(max(df(uv), df(uv + vec2(o.x, 0.0))), max(max(df(uv - vec2(o.x, 0.0)), df(uv + vec2(0.0, o.y))), df(uv - vec2(0.0, o.y))));',
+        '  float m = uFull > 0.5 ? 1.0 : smoothstep(0.05, 0.16, d);',   // full: 영상 전체를 덮음(구간 밝기 · 어둡게가 실제 벽에 보이게)   // 첫 장면과 달라진 곳(움직이는 사람 · 연기 등)만
+        '  vec2 e = uNoEdge > 0.5 ? vec2(1.0) : smoothstep(vec2(0.0), vec2(0.03), vUv) * smoothstep(vec2(0.0), vec2(0.03), 1.0 - vUv);',
+        '  vec3 c = (texture2D(uVid, uv).rgb * 2.0 + texture2D(uVid, uv + vec2(uTexel.x, 0.0)).rgb + texture2D(uVid, uv - vec2(uTexel.x, 0.0)).rgb + texture2D(uVid, uv + vec2(0.0, uTexel.y)).rgb + texture2D(uVid, uv - vec2(0.0, uTexel.y)).rgb) / 6.0;',
+        '  c = mix(texture2D(uRef, uv).rgb, c, uLive);',   // 11/29 영상이 막혀 있으면(저전력 모드) 첫 장면 정지 그림 — 검게 덮거나 숨기지 않음
+        '  c = clamp(c * uGain + uOff + (h(vUv * 917.0 + uTime) - 0.5) * 0.025, 0.0, 1.0);',
+        '  float a = m * e.x * e.y;',
+        '  if (uBars.x >= 0.0) { float bx = smoothstep(uBars.x - 0.004, uBars.x, vUv.x) * (1.0 - smoothstep(uBars.y, uBars.y + 0.004, vUv.x)); float by = smoothstep(uBars.z - 0.004, uBars.z, vUv.y) * (1.0 - smoothstep(uBars.w, uBars.w + 0.004, vUv.y)); a *= 1.0 - max(bx, by); }',   // 실제 창살은 늘 앞에
+        '  if (uGlass.x > 0.0) {',   // 창 구멍 · 창살(그림보다 uGlass.x 앞) — 이 화소로 오는 시선이 창 면을 지나는 자리
+        '    vec3 p = vec3(vUv - 0.5, 0.0); float t = (uGlass.x - uCam.z) / (p.z - uCam.z); vec2 qq = (uCam + t * (p - uCam)).xy;',
+        '    vec2 o = smoothstep(vec2(uGlass.y * 0.5), vec2(uGlass.y * 0.5 - 0.004), abs(qq)); float ins = o.x * o.y;',
+        '    vec4 b = uBarOn > 0.5 ? texture2D(uBarTex, qq / uGlass.z + 0.5) : vec4(0.0);',
+        '    c = mix(c, b.rgb, b.a); a = ins * mix(uGlass.w, 1.0, b.a);',
+        '  }',
+        '  if (uHasMask > 0.5) a = m * texture2D(uMask, uv).r;',
+        '  if (uHole.x >= 0.0) { vec2 hi = smoothstep(uHole.xy - 0.002, uHole.xy, uv) * (1.0 - smoothstep(uHole.zw, uHole.zw + 0.002, uv)); a *= 1.0 - hi.x * hi.y; }',   // 11/28 현장 가림(천장 턱 · 기둥 · 카페 벽체 · 연석)은 비우고 테두리는 흐리지 않음
+        '  a *= uVis;',   // 11/28 그림을 놓치면 걷힘(공간 고정을 껐으므로 놓친 판은 화면에 남아 허공에 떠 보임)
+        '  if (uDbg > 0.5) { c = mix(c, vec3(1.0, 0.0, 0.0), 0.45); a = max(a, 0.18 * e.x * e.y); }',
+        '  gl_FragColor = vec4(c, a);',
+        '}'].join('\n') });
+  }
+  function addOccluder(f, gw, gh, zd) {   // 11/30 창틀 가림막: 앞면(구멍 뚫린 넓은 판) + 안쪽 옆면 4장 — 색은 안 칠하고 깊이만 남겨 그 뒤 영상이 안 그려짐(실제 창틀이 카메라 그대로 보임)
+    f.m.material.visible = false;   // 사진으로 그린 창틀 판은 안 씀
+    f.inner.material.depthTest = true;
+    var mat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, depthTest: true, side: THREE.DoubleSide });
+    var add = function (w, h, x, y, z, ry, rx) { var q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); q.position.set(x, y, z); if (ry) q.rotation.y = ry; if (rx) q.rotation.x = rx; q.renderOrder = 0; f.g.add(q); };
+    var W = gw * 3, H2 = gh * 3;
+    add(W, (H2 - gh) / 2, 0, gh / 2 + (H2 - gh) / 4, zd); add(W, (H2 - gh) / 2, 0, -gh / 2 - (H2 - gh) / 4, zd);   // 앞면 위 · 아래
+    add((W - gw) / 2, gh, -gw / 2 - (W - gw) / 4, 0, zd); add((W - gw) / 2, gh, gw / 2 + (W - gw) / 4, 0, zd);   // 앞면 왼 · 오른
+    add(zd, gh, -gw / 2, 0, zd / 2, Math.PI / 2); add(zd, gh, gw / 2, 0, zd / 2, Math.PI / 2);   // 안쪽 옆면 왼 · 오른
+    add(gw, zd, 0, gh / 2, zd / 2, 0, Math.PI / 2); add(gw, zd, 0, -gh / 2, zd / 2, 0, Math.PI / 2);   // 안쪽 옆면 위 · 아래
+  }
+  function innerMat(k) {   // 11/29 두 겹의 안쪽: 그림 면(깊이 0)에 유리 자리만 — 비스듬히 봐도 뒤 그림과 같이 움직이고 창틀(바깥 판)이 앞에서 가림
+    var U = Object.assign({}, UU[k], { uUV: { value: new THREE.Vector4(VIDEO[k].split[0], VIDEO[k].split[1], VIDEO[k].split[2], VIDEO[k].split[3]) }, uHole: { value: new THREE.Vector4(-1, -1, -1, -1) }, uNoEdge: { value: 1 }, uHasMask: { value: 0 } });
+    var m0 = faces[k].m.material; return new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, vertexShader: m0.vertexShader, fragmentShader: m0.fragmentShader });
+  }
+  // ── (2) 실시간 색 맞춤: 카페 면 위 격자 점마다 카메라 색 ↔ 원본 그림 색 → 채널별 대비(gain) · 밝기(off), 천천히 따라감
+  var refPx = {};
+  Object.keys(VIDEO).forEach(function (k) { var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { var c = document.createElement('canvas'); c.width = 240; c.height = 240; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 240, 240); refPx[k] = x.getImageData(0, 0, 240, 240); }; im.src = VIDEO[k].toneRef || VIDEO[k].ref; });   /* 11/29 색 맞춤 기준 = 그 면의 현장 사진(영상 첫 장면은 사람 자리가 그림과 달라 대조가 안 되던 것) */
+  var lastTone = 0, camSt = {}, tp = null;
+  function tone(cpa) {
+    var now = Date.now(); if (now - lastTone < 250) return; lastTone = now;
+    Object.keys(VIDEO).forEach(function (k) { toneFace(k, cpa, now); });
+  }
+  function toneFace(k, cpa, now) {
+    var f = faces[k], rp = refPx[k], TN = TONE[k]; if (!TN || !rp || !cpa || !cpa.pixels || !f || !f.g.visible || !f.sized) return;
+    if (now - (seen[k] || 0) > 600) return;
+    tp = tp || new THREE.Vector3();
+    var CM = window.M100CamMap, pts = [];   /* 11/30 화소 방향 8가지 중 맞는 것(cammap.js) — 위아래 뒤집힘만 보던 것 */
+    for (var j = 0; j < 6; j++) for (var i = 0; i < 8; i++) {
+      var u = 0.08 + i * 0.84 / 7, v = 0.08 + j * 0.84 / 5;
+      tp.set(u - 0.5, 0.5 - v, 0); f.m.localToWorld(tp); tp.project(camera); if (tp.z > 1) continue;
+      var sx = (tp.x + 1) / 2, sy = (1 - tp.y) / 2; if (sx < 0.02 || sx > 0.98 || sy < 0.02 || sy > 0.98) continue;
+      var ri = Math.round(u * 239) + Math.round(v * 239) * 240, r = [rp.data[ri * 4] / 255, rp.data[ri * 4 + 1] / 255, rp.data[ri * 4 + 2] / 255];
+      pts.push({ sx: sx, sy: sy, r: r, ref: CM.lum(r) });
+    }
+    if (pts.length < 10) return;
+    var pk = CM.pick(camSt, cpa, pts), TT = pk.T, kk = pk.k;
+    if (kk < 0.4) { dbg['map_' + k] = 'T' + TT + ' corr ' + kk.toFixed(2) + ' skip'; return; }   // 그림과 잘 안 맞는 순간(가림 · 반사)은 건너뜀
+    var cam = pts.map(function (p) { return CM.read(cpa, p.sx, p.sy, TT) || [0, 0, 0]; });
+    var SM = VIDEO[k].seam;
+    if (SM) {   // 이음선 아래 실제 벽 → 채널별 배율(gain)만, off 0
+      var sp = [];
+      for (var a = 0; a < 8; a++) for (var b2 = 0; b2 < 3; b2++) {
+        var su = SM.u[0] + (SM.u[1] - SM.u[0]) * (a + 0.5) / 8, sv = SM.v[0] + (SM.v[1] - SM.v[0]) * (b2 + 0.5) / 3;
+        tp.set(su - 0.5, 0.5 - sv, 0); f.m.localToWorld(tp); tp.project(camera); if (tp.z > 1) continue;
+        var qx = (tp.x + 1) / 2, qy = (1 - tp.y) / 2; if (qx < 0.02 || qx > 0.98 || qy < 0.02 || qy > 0.98) continue;
+        var px3 = CM.read(cpa, qx, qy, TT); if (px3) sp.push([px3[0] * 255, px3[1] * 255, px3[2] * 255]);
+      }
+      /* 11/30 사용자 폰 화면(6:55) 실측: 그림 띠는 이음선 아래 약 1.5%뿐이고 그 아래는 회색 바닥 — 예전 범위(1.2~4%)는 바닥을 읽어 영상을 0.8배로 어둡게 만들던 것.
+         띠(붉은 기 R/G ≥ 1.2)만 남기고 바닥 · 그림자(R/G 낮음 · 어두움)는 뺌 */
+      sp = sp.filter(function (c) { return c[1] > 20 && c[0] / c[1] >= 1.2; });
+      if (sp.length < 4) return;   // 이음선 아래가 화면 밖이거나 띠가 안 보이면 마지막 값 유지
+      sp.sort(function (x, y) { return (x[0] + x[1] + x[2]) - (y[0] + y[1] + y[2]); });
+      var md = sp[Math.floor(sp.length * 0.6)];
+      for (var c3 = 0; c3 < 3; c3++) { var gg = Math.max(0.55, Math.min(1.6, md[c3] * SM.R[c3] / SM.T[c3])); TN.gain.setComponent(c3, TN.gain.getComponent(c3) * 0.85 + gg * 0.15); TN.off.setComponent(c3, 0); }
+      dbg['seam_' + k] = 'T' + TT + ' cam ' + md.map(Math.round).join(',') + ' gain ' + TN.gain.toArray().map(function (x) { return x.toFixed(2); }).join(',') + ' n' + sp.length + ' corr ' + kk.toFixed(2);
+      return;
+    }
+    for (var ch = 0; ch < 3; ch++) {
+      var mr = 0, mc = 0, vr = 0, vc = 0, n = pts.length;
+      for (var i2 = 0; i2 < n; i2++) { mr += pts[i2].r[ch]; mc += cam[i2][ch]; } mr /= n; mc /= n;
+      for (i2 = 0; i2 < n; i2++) { vr += Math.pow(pts[i2].r[ch] - mr, 2); vc += Math.pow(cam[i2][ch] - mc, 2); }
+      var g = Math.max(0.4, Math.min(1.6, Math.sqrt(vc / (vr + 1e-6)))), o = Math.max(-0.35, Math.min(0.35, mc - g * mr));
+      TN.gain.setComponent(ch, TN.gain.getComponent(ch) * 0.8 + g * 0.2); TN.off.setComponent(ch, TN.off.getComponent(ch) * 0.8 + o * 0.2);
+    }
+    dbg['tone_' + k] = 'gain ' + TN.gain.toArray().map(function (x) { return x.toFixed(2); }).join(',') + ' off ' + TN.off.toArray().map(function (x) { return x.toFixed(2); }).join(',') + ' corr ' + kk.toFixed(2) + ' T' + TT;
+  }
+
+  function wallModule() {
+    return {
+      name: 'society-wall',
+      onStart: function () {
+        var xs = XR8.Threejs.xrScene(); camera = xs.camera; v3 = new THREE.Vector3();
+        camera.position.set(0, 3, 0);
+        XR8.XrController.updateCameraProjectionMatrix({ origin: camera.position, facing: camera.quaternion });
+        ['cafe', 'street', 'cafe3', 'cafe1', 'cafe2'].forEach(function (k) {
+          var g = new THREE.Group(); g.visible = false; xs.scene.add(g);
+          // 판 = 그 면 그림(가로) 크기. 카페만 영상을 보이고, 거리는 안 보이는 판(머리 자리 계산용)
+          var mat = VIDEO[k] ? liveMat(k) : new THREE.MeshBasicMaterial({ visible: false });
+          var m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); g.add(m);
+          var heads = HEADS[k].map(function (h) {
+            var o = new THREE.Object3D(); o.position.set(h.x - 0.5, 0.5 - h.y, 0); m.add(o);
+            var tt = window.M100_T ? window.M100_T(h.t) : h.t;   // 11/26 앱 언어로(한 글자씩 그리기 전에 문장째 바꿈)
+            var tx = makeText(tt, WRAP[k] || 1); tx.mesh.visible = false; tx.mesh.renderOrder = 5; g.add(tx.mesh);   // 영상 판 위에
+            return { o: o, t: tt, face: k, hx: h.x, hy: h.y, ax: h.ax != null ? h.ax : h.x, ay: h.ay != null ? h.ay : h.y, tx: tx, a: 0, t0: 0 };
+          });
+          faces[k] = { g: g, m: m, heads: heads, sized: false };
+        });
+      },
+      onUpdate: function (a) {
+        // 11/28 0.25초 넘게 안 잡힌 면은 걷음(영상 · 대사 글 모두) — 다시 잡히면 바로 다시
+        var nowV = Date.now();
+        Object.keys(faces).forEach(function (k) { var f = faces[k], on = nowV - (seen[k] || 0) < 250 && f.g.visible !== undefined; if (!f.vis) f.vis = 0; f.vis += ((on ? 1 : 0) - f.vis) * (on ? 0.35 : 0.3); var vv2 = videos[k], live = vv2 && !vv2.paused && vv2.readyState >= 2 && vv2.currentTime > 0.05; if (live && tapShown) tapDone(); if (vv2 && !live && nowV - (seen[k] || 0) < 250 && nowV - (f.firstSeen || (f.firstSeen = nowV)) > 900) needTap(); if (nowV - (seen[k] || 0) > 1500) f.firstSeen = 0;   /* 11/29 인식됐는데 0.9초 넘게 영상이 안 나오면(저전력 모드 등) '화면을 한 번 눌러 주세요' */ if (UU[k]) { UU[k].uVis.value = f.vis; UU[k].uLive.value += ((live ? 1 : 0) - UU[k].uLive.value) * 0.25; } if (vv2 && !vv2.paused && nowV - (seen[k] || 0) > 1500) vv2.pause();   /* 11/29 못 틀면 검게 덮던 것 · 안 보이는 면 멈춤 */ var hold = nowV - (seen[k] || 0) < 1200; f.heads.forEach(function (hd) { if (hd.tx && hd.tx.mesh.material) hd.tx.mesh.material.opacity = hold ? 1 : f.vis;   /* 12/2 사용자: 떴다 안 떴다 — 인식이 잠깐(1.2초 안) 끊겨도 대사는 그대로 */   /* 11/29 min(자기 자신, vis) 라 처음 0 이 되면 다시 안 올라와 대사가 영영 안 보이던 것 */ }); if (f.vis < 0.02 && !on && !hold) f.g.visible = false; });
+        Object.keys(UU).forEach(function (k) { UU[k].uTime.value = (UU[k].uTime.value + 0.013) % 100;
+          var f = faces[k]; if (VIDEO[k].glass && f && f.sized && camera) { f.g.updateMatrixWorld(true); var cl = f.m.worldToLocal(camera.position.clone()); UU[k].uCam.value.set(cl.x, cl.y, cl.z * f.m.scale.z / f.m.scale.x); /* 판 단위(가로 · 세로 ±0.5, 깊이 = 창 폭 단위) */ }
+        }); tone(a && a.processGpuResult && a.processGpuResult.camerapixelarray); placeSay(); },
+      listeners: [
+        { event: 'reality.imagefound', process: place },
+        { event: 'reality.imageupdated', process: place },
+        { event: 'reality.imagelost', process: function (e) { var g2 = ALIAS[e.detail.name] || e.detail.name; if (lock[g2] && lock[g2].n === e.detail.name) lock[g2].t = 0; dbg[e.detail.name] = 'lost(고정 유지)'; } },
+      ],
+    };
+  }
+  // 타깃 자리에 판을 놓는다. 가로 그림을 90° 돌려 세로 타깃으로 만들었으므로(isRotated) 엔진이 세로로 알려 주면 판을 90° 돌려 맞춘다
+  var TQ = new THREE.Quaternion(), TP = new THREE.Vector3();
+  // 11/29 아이폰 저전력 모드: 화면을 누르기 전엔 영상 자동재생이 막힘 → 막히면 아래 안내, 한 번 누르면 모든 창 영상을 풀어 줌
+  var tapShown = false;
+  function needTap() { if (tapShown) return; tapShown = true; var h = $('hint'); if (h) { h.querySelector('span').textContent = window.M100_T ? window.M100_T('화면을 터치하면 영상이 재생됩니다') : '화면을 터치하면 영상이 재생됩니다'; h.hidden = false; } }
+  function unlockAll() { Object.keys(videos).forEach(function (k) { var v = videos[k]; if (Date.now() - (seen[k] || 0) > 1500) return; if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } v.play().then(tapDone).catch(function () {}); });   /* 지금 보이는 창 영상만 · 안내는 실제로 틀어졌을 때 내림 */ }
+  function tapDone() { if (!tapShown) return; tapShown = false; var h = $('hint'); if (h) h.querySelector('span').textContent = window.M100_T ? window.M100_T('카페 벽과 만국박람회 벽을 비춰 주세요') : '카페 벽과 만국박람회 벽을 비춰 주세요'; }
+  document.addEventListener('touchend', unlockAll, { passive: true }); document.addEventListener('click', unlockAll);
+  function place(e) {
+    // 11/28 여러 각도 타깃(같은 창 사진 5장)이 동시에 잡히면 서로 조금씩 다른 자리를 번갈아 알려 판이 붕붕 떠다님 →
+    //   한 번에 한 타깃만 따라감(지금 따라가는 타깃이 0.5초 넘게 안 들어올 때만 다른 각도 타깃으로 바꿈)
+    var nm = e.detail.name, grp = ALIAS[nm] || nm, nowT = Date.now();
+    if (lock[grp] && lock[grp].n !== nm && nowT - lock[grp].t < 500) return;
+    lock[grp] = { n: nm, t: nowT };
+    if (ALIAS[nm]) e.detail.name = grp;
+    var d = e.detail, f = faces[d.name]; if (!f) return;
+    // 11/27 떨림 줄이기 — 인식 위치가 장면마다 조금씩 튀는 것을 부드럽게 따라감(처음 · 오래 놓쳤다 다시 잡을 땐 바로)
+    var fresh = !f.g.visible || Date.now() - (seen[d.name] || 0) > 800, kf = 1; void fresh;   // 11/28 해돋이와 같이 인식 위치를 그대로(부드럽게 따라가면 덮는 영상이 늦게 붙어 떠 보임)
+    // 엔진이 주는 rotation 은 그냥 객체 → three 의 slerp 가 NaN 을 냄(11/27 인식 안 됨 원인). Quaternion 으로 옮겨서 씀
+    TQ.set(d.rotation.x, d.rotation.y, d.rotation.z, d.rotation.w); TP.set(d.position.x, d.position.y, d.position.z);
+    f.g.position.lerp(TP, kf); f.g.quaternion.slerp(TQ, kf); var sc = f.g.scale.x + (d.scale - f.g.scale.x) * kf; f.g.scale.set(sc, sc, sc); f.g.visible = true;
+    if (!f.sized) {
+      var w = d.scaledWidth, h = d.scaledHeight;
+      var fl = FULL[d.name] || [1, 1];   // 인식한 3:4 → 그림 전체
+      if (ROTATED[d.name]) { f.m.scale.set(Math.max(w, h) * fl[0], Math.min(w, h) * fl[1], 1); f.m.rotation.z = ROT * Math.PI / 2; } else { f.m.scale.set(w * fl[0], h * fl[1], 1); if (VIDEO[d.name] && VIDEO[d.name].shiftY) f.m.position.y = -VIDEO[d.name].shiftY * h; }
+      var FR = VIDEO[d.name] && VIDEO[d.name].front; if (FR) { var g0x = f.m.scale.x, g0y = f.m.scale.y;   /* 판 단위 = 타깃 그림 전체(유리) 크기 */ f.m.position.z = FR.depth * g0x; if (FR.off) { f.m.position.x += FR.off[0] * g0x * FR.k; f.m.position.y -= FR.off[1] * g0y * FR.k; } f.m.scale.x = g0x * FR.ext[0] * FR.k; f.m.scale.y = g0y * FR.ext[1] * FR.k; if (VIDEO[d.name].split && !f.inner) { f.inner = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), innerMat(d.name)); f.inner.scale.set(g0x, g0y, 1); f.inner.renderOrder = 1; f.m.renderOrder = 2; f.g.add(f.inner); if (VIDEO[d.name].occl) addOccluder(f, g0x, g0y, FR.depth * g0x); } }   // 창틀 깊이에 · 창틀까지 덮는 크기
+      f.sized = true; f.m.updateMatrix();
+      // 글판: 그림 벽과 같은 면 · 같은 위쪽 방향으로, 머리 꼭대기 바로 위에(그림 가로의 24% 폭)
+      var up = new THREE.Vector3(0, 1, 0).applyAxisAngle(new THREE.Vector3(0, 0, 1), f.m.rotation.z), cw = f.m.scale.x;
+      f.heads.forEach(function (hd) {
+        var p = new THREE.Vector3(hd.ax - 0.5, 0.5 - hd.ay, 0).applyMatrix4(f.m.matrix), tw = cw * (TW[d.name] || 0.24), th = tw * hd.tx.ar;
+        hd.tx.mesh.scale.set(tw, th, 1); hd.tx.mesh.rotation.z = f.m.rotation.z; hd.base = { p: p.clone(), up: up.clone(), tw: tw, th: th, cw: cw, z: f.m.position.z + cw * 0.002 }; hd.sk = 1;
+        hd.tx.mesh.position.copy(p).addScaledVector(up, th / 2 + cw * 0.01).setZ(f.m.position.z + cw * 0.002);   // 판이 앞에 떠 있으면 그 앞에
+      });
+    }
+    seen[d.name] = Date.now(); dbg[d.name] = 'tracked ' + (d.scaledWidth || 0).toFixed(2) + 'x' + (d.scaledHeight || 0).toFixed(2);
+    var vv = videos[d.name]; if (vv && vv.paused && Date.now() - (vv.__try || 0) > 1000) { vv.__try = Date.now(); if (vv.preload !== 'auto') { vv.preload = 'auto'; vv.load(); } vv.play().then(tapDone).catch(function () { needTap(); }); }   /* 재시도는 1초에 한 번 */
+  }
+  // ── 벽 위 글: 캔버스에 글을 그려 벽면과 같은 판에 붙인다. 한 글자씩 0.35초 동안 스르륵(투명 → 진하게), 초당 11자
+  var FONT = "700 73px 'Gowun Batang', 'AppleMyungjo', serif", CW = 1024, LH = 100, PAD = 54, BX = 46;   // 11/29 그림 폭 1024(2의 거듭제곱) — 멀리서 축소본(밉맵)이 만들어져 자글거리지 않게   // 11/29 글 뒤에 어두운 말풍선 판(BX = 판 좌우 여백) — 밝은 창(문 창 천장 유리)에서도 읽히게   // 머리 위에 좁게(한 줄 12자 안팎)
+  function wrap(ctx, text, maxW) {   // 한국어는 낱자 단위로 줄바꿈(띄어쓰기 우선)
+    var words = text.split(' '), lines = [], cur = '';
+    words.forEach(function (w) {
+      var t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width <= maxW) { cur = t; return; }
+      if (cur) lines.push(cur); cur = '';
+      // 11/26 띄어쓰기가 없는 일본어 · 중국어(또는 아주 긴 낱말)는 글자 단위로 줄바꿈
+      Array.from(w).forEach(function (ch) { var u = cur + ch; if (ctx.measureText(u).width <= maxW || !cur) cur = u; else { lines.push(cur); cur = ch; } });
+    });
+    if (cur) lines.push(cur); return lines;
+  }
+  function makeText(text, wf) {
+    var c = document.createElement('canvas'), ctx = c.getContext('2d'); ctx.font = FONT; wf = wf || 1;
+    var CWk = Math.round(CW * wf), lines = wrap(ctx, text, CWk - PAD * 2); c.width = CWk; c.height = lines.length * LH + PAD * 2;
+    ctx.font = FONT;   // 캔버스 크기를 바꾸면 글꼴 설정이 초기화된다 — 다시 지정하지 않으면 글자 폭을 10px 기본 글꼴로 재서 한자리에 뭉침(11/25 버그)
+    var pc = document.createElement('canvas'); pc.width = CW; pc.height = Math.pow(2, Math.ceil(Math.log2(c.height)));   // 11/29 높이도 2의 거듭제곱(글 그림을 세로로 늘려 담고 판 비율로 되돌림) — 폰 WebGL1 은 이게 아니면 밉맵을 못 만듦
+    var tex = new THREE.CanvasTexture(pc); tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;   // 11/27 글이 자글자글하던 것 — 작게 줄여 그릴 때 밉맵으로 부드럽게
+    var mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
+    mesh.renderOrder = 10;
+    var mw = 0; lines.forEach(function (ln) { mw = Math.max(mw, ctx.measureText(ln).width); });
+    var box = { x: (CWk - mw) / 2 - BX, y: 10, w: mw + BX * 2, h: c.height - 20 };
+    var chars = []; lines.forEach(function (ln, li) { var x = 0, w = ctx.measureText(ln).width, x0 = (CWk - w) / 2; Array.from(ln).forEach(function (ch) { chars.push({ ch: ch, x: x0 + x, y: PAD + li * LH + LH * 0.78 }); x += ctx.measureText(ch).width; }); });
+    return { c: c, ctx: ctx, pc: pc, tex: tex, mesh: mesh, chars: chars, box: box, ar: c.height / c.width, lines: lines.length, drawn: -1, text: text, wf: wf, fontOk: !!(document.fonts && document.fonts.check(FONT)) };
+  }
+  function drawText(tx, el, fade) {   // el = 시작 뒤 지난 초, fade = 전체 투명도
+    if (!tx.fontOk && document.fonts && document.fonts.check(FONT)) { var nt = makeText(tx.text, tx.wf); if (nt.lines === tx.lines) ['c', 'ctx', 'chars', 'box'].forEach(function (key) { tx[key] = nt[key]; }); nt.tex.dispose(); nt.mesh.geometry.dispose(); nt.mesh.material.dispose(); tx.fontOk = true; }   /* 12/2 글꼴(고운바탕)이 늦게 오면 그 폭으로 글자 자리를 다시 잼(줄 수는 같다고 보고 판 크기는 그대로) */
+    var ctx = tx.ctx; ctx.clearRect(0, 0, tx.c.width, tx.c.height); ctx.font = FONT; ctx.textBaseline = 'alphabetic';
+    if (fade > 0) {   // 11/29 사용자: 말풍선 판은 AR 을 망침 — 테두리 없는 옅은 그늘(가장자리가 사라지는 타원)만 글 뒤에
+      var b = tx.box, cx = b.x + b.w / 2, cy = b.y + b.h / 2; ctx.save(); ctx.translate(cx, cy); ctx.scale(b.w / 2 + 54, b.h / 2 + 40);
+      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(10,8,6,0.5)'); g.addColorStop(0.6, 'rgba(10,8,6,0.36)'); g.addColorStop(1, 'rgba(10,8,6,0)');
+      ctx.globalAlpha = fade; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+    tx.chars.forEach(function (o, i) {
+      var a = fade; if (a <= 0) return;   /* 11/29 사용자: 한 글자씩 나오길 기다리게 하지 말 것 — 문장 전체가 이미 떠 있게 */
+      ctx.globalAlpha = a; ctx.lineJoin = 'round'; ctx.shadowColor = 'rgba(0,0,0,.95)';
+      ctx.shadowBlur = 18; ctx.strokeStyle = 'rgba(12,9,6,.82)'; ctx.lineWidth = 15; ctx.strokeText(o.ch, o.x, o.y);   /* 12/2 사용자: 가독성 — 배경판 없이 글자 테만 진하게 */   // 글자 둘레 어두운 테(번짐)
+      ctx.shadowBlur = 7; ctx.fillStyle = '#FFF6E4'; ctx.fillText(o.ch, o.x, o.y);
+    });
+    ctx.globalAlpha = 1; var pq = tx.pc.getContext('2d'); pq.clearRect(0, 0, tx.pc.width, tx.pc.height); pq.drawImage(tx.c, 0, 0, tx.pc.width, tx.pc.height); tx.tex.needsUpdate = true;
+  }
+  // 11/29 멀리서도 읽히게: 가까이에서는 벽에 붙은 크기 그대로, 글 한 줄 높이가 화면에서 MINPX 보다 작아질 때만 그만큼 키움(아래 끝 = 머리 위 자리는 그대로라 떠 보이지 않음)
+  var MINPX = 20,   /* 12/2 15 → 20: 멀리서도 한 줄이 화면에서 20px 아래로 작아지지 않게 */ VA = new THREE.Vector3(), VB = new THREE.Vector3();
+  function minSize(h) {
+    var b = h.base, g = h.tx.mesh.parent; if (!b || !g || !camera) return;
+    var lh = b.th / h.tx.lines * 0.74, W = window.innerWidth, H = window.innerHeight;
+    VA.copy(b.p).addScaledVector(b.up, b.cw * 0.01).setZ(b.z); VB.copy(VA).addScaledVector(b.up, lh);
+    g.localToWorld(VA); g.localToWorld(VB); VA.project(camera); VB.project(camera);
+    var px = Math.hypot((VB.x - VA.x) / 2 * W, (VB.y - VA.y) / 2 * H), want = px > 0.5 ? Math.min(MAXK[h.face] || 2.6, Math.max(1, MINPX / px)) : 1;
+    h.sk += (want - h.sk) * 0.15; var k = h.sk;
+    h.tx.mesh.scale.set(b.tw * k, b.th * k, 1);
+    h.tx.mesh.position.copy(b.p).addScaledVector(b.up, b.th * k / 2 + b.cw * 0.01).setZ(b.z);
+  }
+  function placeSay() {
+    if (!camera) return;
+    var W = window.innerWidth, H = window.innerHeight, best = null, bd = 1e9, now = Date.now();
+    Object.keys(faces).forEach(function (k) {
+      var f = faces[k]; if (ALLSAY[k] || SEQ[k] || (VIDEO[k] && !VIDEO[k].ownText) || !f.g.visible || !f.sized || now - (seen[k] || 0) > 4000) return;
+      f.heads.forEach(function (h) {
+        h.o.getWorldPosition(v3); v3.project(camera); if (v3.z > 1) return;
+        var x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H; if (x < 0 || x > W || y < 0 || y > H) return;
+        var dd = Math.hypot(x - W / 2, y - H / 2); if (dd < bd) { bd = dd; best = h; }
+      });
+    });
+    // 바뀐 인물은 0.5초 이상 계속 가장 가까울 때만 넘어감(왔다 갔다 방지)
+    if (best !== cand) { cand = best; candAt = now; }
+    if (cand !== curHead && now - candAt > 500) { curHead = cand; if (curHead) curHead.t0 = now; }
+    Object.keys(SEQ).forEach(function (k) {   /* 12/2 사용자: 영상 속 사람들은 이미 말하는데 대사가 한 명씩 늦게 떠 이상함 — 벽이 잡히면 세 대사를 0.4초 간격으로 바로 띄우고 계속 둠(영상 재생 여부와 상관없이).
+         4초 넘게 벽을 벗어났다 다시 잡으면 다시 차례로. 세 글이 겹치지 않게 박람회는 줄을 짧게(WRAP) */
+      var f = faces[k]; if (!f) return;
+      var vis = f.g.visible && f.sized && now - (seen[k] || 0) < 1200;
+      if (!vis) { if (now - (seen[k] || 0) > 4000) f.seqStart = 0; f.seqN = 0; return; }
+      if (!f.seqStart) f.seqStart = now;
+      var n = Math.min(f.heads.length, 1 + Math.floor((now - f.seqStart) / 400));
+      for (var q = f.seqN || 0; q < n; q++) f.heads[q].t0 = now;
+      f.seqN = n; if (DEBUG) dbg['say_' + k] = 'shown ' + n;
+    });
+    Object.keys(faces).forEach(function (k) { faces[k].heads.forEach(function (h) {
+      var on = ALLSAY[k] ? (faces[k].g.visible && faces[k].sized && now - (seen[k] || 0) < 1200) : SEQ[k] ? faces[k].heads.indexOf(h) < (faces[k].seqN || 0) : h === curHead;   /* 11/29 카페 창 = 보이는 창의 대사 모두 */ h.a = Math.max(0, Math.min(1, h.a + (on ? 0.08 : -0.06)));
+      h.tx.mesh.visible = h.a > 0;
+      if (h.a > 0) { minSize(h); drawText(h.tx, on ? (now - h.t0) / 1000 : 99, h.a); }
+    }); });
+    $('hint').hidden = !tapShown && (!!best || Object.keys(seen).some(function (k) { return now - seen[k] < 4000; }));   /* 11/29 저전력: 인식되면 안내 줄을 숨기던 것 때문에 '눌러 주세요'가 안 보였음 — 누를 때까지 띄움 */
+    if (DEBUG) { $('dbg').hidden = false; $('dbg').textContent = JSON.stringify(dbg, null, 1); }
+  }
+
+  function statusModule() {
+    /* 12/2 사용자: 카메라 영상이 실제로 나오기 전에 로딩 화면을 걷어 검은 화면만 오래 보이던 것 — 영상이 재생될 때(hasVideo) 걷음.
+       hasVideo 가 안 오는 폰을 위해 스트림을 받고 3초가 지나면 걷음(그사이 camkick.js 가 영상을 깨움) */
+    var shown = false, ready = function () { if (shown) return; shown = true; $('start').style.display = 'none'; $('hint').hidden = false; };
+    return { name: 'm100status', onCameraStatusChange: function (e) {
+      if (e.status === 'hasVideo') ready();
+      else if (e.status === 'hasStream') setTimeout(ready, 3000);
+      else if (e.status === 'failed') { $('start').style.display = ''; $('start').classList.add('fail'); $('go').hidden = false; $('lead').hidden = true; $('err').textContent = '카메라를 켜지 못했습니다. 카메라 사용을 허용해 주세요.'; }
+    } };
+  }
+  $('go').addEventListener('click', function () { if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'camera-perm' })); else location.reload(); });   /* 12/2 다른 스캔 화면처럼 처음부터 붙여 둠(camkick.js 가 권한 거절 때 실패 화면을 띄움) */
+  function boot() {
+    Promise.all(['street', 'cafe3', 'cafe1', 'cafe2'].map(function (n) {   /* 11/30 사용자: 중앙창이 자꾸 비틀림 — 비스듬히 찍은 사진을 편 타깃(cafe3a1)은 창살(그림보다 앞)이 그림과 어긋나 있어 그걸로 잡히면 판이 틀어짐 → 정면 사진 한 장만 */   /* 11/29 10개 → 5개: 저전력 모드에서 인식이 안 되던 것(대조할 그림이 많아 처리가 밀림) */   /* 11/28 엔진 한도 10개 — 현장에서 안 보이는 카페 전체 그림(cafe) · 오른쪽 창 각도 2장은 뺌 */   /* 11/28 cafe3a1–a4 = 현장 사진 여러 각도(tools/xr8/make_cafe3_angles.mjs) — 모두 cafe3 로 */ return fetch('image-targets/' + n + '.json').then(function (r) { return r.json(); }); })).then(function (data) {
+      XR8.XrController.configure({ imageTargetData: data, disableWorldTracking: !SLAM });
+      XR8.addCameraPipelineModules([
+        XR8.GlTextureRenderer.pipelineModule(), XR8.CameraPixelArray.pipelineModule({ luminance: false, maxDimension: 192 }), XR8.Threejs.pipelineModule(), XR8.XrController.pipelineModule(),
+        XRExtras.FullWindowCanvas.pipelineModule(),   // 캔버스를 화면 크기 · 화소 밀도에 맞춤(좌상단에 작게 그려지던 문제)
+        statusModule(),                               // 11/26: 8th Wall 로딩 화면(로고) · 오류 화면 대신 우리 안내 한 줄
+        wallModule()]);
+      XR8.run({ canvas: $('c') });
+      /* 12/2 사용자: 엔진을 켜자마자 로딩 화면을 걷어 카메라 영상이 나오기 전까지 검은 화면만 오래 보이던 것 — 걷는 건 statusModule 의 ready(영상 재생 · 스트림 3초 뒤) */
+    });
+  }
+  // 11/26: 시작 단추 없이 바로 카메라(공간 고정을 끄면 동작 센서 허락이 필요 없어 터치 없이 시작 가능) — 못 켜면 그때만 단추
+  function start() {
+    $('go').hidden = true; $('lead').hidden = false; $('err').textContent = ''; $('start').classList.remove('fail');
+    var prime = function () { Object.keys(videos).forEach(function (k) { videos[k].play().then(function () { videos[k].pause(); }).catch(function () {}); }); };
+    if (document.readyState === 'complete') prime(); else window.addEventListener('load', prime, { once: true });   /* 12/3 영상 받기는 처음부터 그대로 — 시작 순간만 페이지가 뜬 직후로(앱의 검은 판이 '다 불러옴'을 기다리느라 안내가 안 보이던 것) */
+    var asks = [window.DeviceOrientationEvent, window.DeviceMotionEvent].filter(function (E) { return SLAM && E && typeof E.requestPermission === 'function'; }).map(function (E) { return E.requestPermission().catch(function () { return 'denied'; }); });
+    Promise.all(asks).then(function () {
+      var fontReady = document.fonts && document.fonts.load ? document.fonts.load(FONT, '가나다').catch(function () {}) : Promise.resolve();
+      fontReady.then(function () { if (window.XR8) boot(); else window.addEventListener('xrloaded', boot); });
+    });
+  }
+  $('go').addEventListener('click', function () { location.reload(); });
+  if (SLAM) { $('go').hidden = false; $('lead').hidden = true; $('go').onclick = start; } else start();
+})();
+</script>
+</body>
+</html>

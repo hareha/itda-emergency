@@ -1,0 +1,142 @@
+/* C3 화가의 아틀리에 — 밖의 빛으로 칠하기
+   뒤 장면은 c3-env.js(three.js): 어두운 화가 작업실(등불 · 오른쪽 창빛) 안의 나무 이젤 → 다 칠하면 빛이 번져 여름 들판. 이젤과 캔버스는 제자리.
+   화면에는 짧은 제목(밖의 빛) · 안내 한 줄 · 캔버스(폭 가득, 가운데) · 이름표 한 줄뿐. 완성 뒤엔 캔버스를 누르고 있는 동안 아틀리에 그림 · 저장. 한글 자간 0. */
+html { background: #0B0907; transition: background 1.6s ease; }
+html.lit { background: #DCE6EE; }
+body.c3 { --page-bg: transparent; background: transparent; color: #FFFFFF; transition: color 1.2s ease; }
+body.c3.lit { color: var(--ink); }
+body.c3 .topbar { background: transparent; }
+body.c3 h1, body.c3 h2, body.c3 .topbar .tb-title, body.c3 .btn { letter-spacing: 0; }
+
+.room { justify-content: flex-start; }
+.room .role-hd { padding-top: 6px; padding-bottom: 8px; }
+.room .role-hd h1 { font-size: 26px; }
+.room .role-hd .sub { margin-top: 6px; font-size: 13.5px; color: rgba(255,255,255,.66); transition: color 1.2s; }
+body.lit .room .role-hd .sub { color: #3C3C38; }
+body.c3 .role-hd h1, body.c3 .role-hd .sub, body.c3 .hint { text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+body.c3.lit .role-hd h1, body.c3.lit .role-hd .sub { text-shadow: 0 0 14px rgba(240,246,250,.9), 0 0 3px rgba(240,246,250,.8); }
+
+/* 이젤 — 캔버스(6:5)는 3D 이젤에 얹힌 그대로, 틀 없이 아마천에 씌운 캔버스. 나무 다리·받침·고정쇠는 뒤의 3D 가 그린다 */
+.easel { position: relative; margin: 6px calc(16px - var(--pad)) 0; }   /* 화면 폭 가득 — 양옆 16px */
+/* 완성 전: 캔버스와 안내 한 줄이 남은 공간의 가운데에 — 위아래 여백이 같다 */
+body:not(.done) .easel { margin-top: auto; }
+body:not(.done) .hint { margin-bottom: auto; }
+.frame { width: 100%; padding: 0; background: none; }
+.canvas-wrap { position: relative; aspect-ratio: 6 / 5; overflow: hidden; background: #2A211A; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.28); }
+.canvas-wrap img, .canvas-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.canvas-wrap .indoor { pointer-events: none; }
+
+/* 이름표 한 줄 — 캔버스(받침) 아래, 미술관 캡션처럼 작게. "임시"는 더 작게, 흐리게 */
+.cap-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin-top: 16px; }
+.label { margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: var(--display); font-weight: 600; font-size: 13px; color: rgba(255,255,255,.78); transition: color 1.2s; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.label .tmp { font-style: normal; font-family: var(--body); font-weight: 500; font-size: 11px; color: rgba(255,255,255,.45); transition: color 1.2s; }
+#labelMain { transition: opacity .25s; }
+/* 다 칠한 뒤: 캔버스 위 작은 안내 — 누르는 동안 사라진다 */
+.hold-tip { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2; pointer-events: none; white-space: nowrap;
+  padding: 7px 12px; border-radius: 16px; background: rgba(17,17,17,.62); color: #FFF; font-size: 12.5px; font-weight: 600; line-height: 1;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: opacity .25s ease; }
+.hold-tip.in { animation: fadeIn .8s ease both; }
+.canvas-wrap.held .hold-tip { opacity: 0; animation: none; }
+body.done .canvas-wrap { cursor: pointer; }
+
+/* 안내 한 줄 — 캔버스 아래, 첫 터치에 사라진다 */
+.hint { margin: 14px 0 0; min-height: 24px; text-align: center; font-size: 15px; color: rgba(255,255,255,.7); transition: opacity .5s; }
+.hint.off { opacity: 0; pointer-events: none; }
+.hint[hidden] { display: none; }
+
+/* 다 칠한 뒤 — 들판이 내려앉은 뒤에 차례로 */
+.after { margin-top: 18px; }
+.after[hidden] { display: none; }
+.after > * { opacity: 0; transform: translateY(8px); }
+.after.in > * { animation: riseIn .9s var(--ease-out) both; }
+.after.in > :nth-child(2) { animation-delay: .25s; }
+.actions { display: grid; gap: 8px; margin-top: 22px; }
+.after .btn { box-shadow: 0 10px 28px rgba(0,0,0,.28); }
+.placeholder-note { margin: 12px 0 0; font-size: 11.5px; line-height: 1.4; color: rgba(255,255,255,.72); text-align: center; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* 작은 화면(375×667): 제목과 캔버스가 한 화면에 들어가게 */
+@media (max-height: 700px) {
+  .room .role-hd h1 { font-size: 22px; }
+  .room .role-hd { padding-bottom: 10px; }
+  .hint { margin-top: 8px; }
+  .cap-row { margin-top: 12px; min-height: 32px; }
+}
+
+/* ───────── 뒤 장면 (c3-env.js 가 그린다) ───────── */
+.studio { position: fixed; top: 0; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; z-index: 0; pointer-events: none; overflow: hidden; background: #0B0907; }
+body.c3 > .topbar, body.c3 > main { position: relative; z-index: 1; }
+.studio #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+.studio.ready #gl { opacity: 1; }
+/* 제목이 읽히게 위쪽만 살짝 — 방에서는 어둡게, 들판에서는 하늘빛으로 */
+.studio .veil { position: absolute; left: 0; right: 0; top: 0; height: 34%; background: linear-gradient(180deg, rgba(8,6,4,.55), rgba(8,6,4,0)); transition: opacity 1.2s; }
+.studio .veil::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(236,242,246,.3), rgba(236,242,246,.1) 55%, rgba(236,242,246,0)); opacity: 0; transition: opacity 1.2s; }
+body.lit .studio .veil::after { opacity: 1; }
+body.lit .studio .veil { background: none; }
+body.lit.held .studio .veil::after { opacity: 0; transition-duration: .5s; }
+body.lit.held .studio .veil { background: linear-gradient(180deg, rgba(8,6,4,.55), rgba(8,6,4,0)); }
+/* WebGL 이 없을 때: 사진 한 장 */
+.studio.nogl { background: #0B0907 url(img/c3env/studio.jpg) 50% 40% / cover no-repeat; }
+.studio.nogl::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 50% at 30% 45%, rgba(40,22,8,.55), rgba(8,6,4,.92)); transition: opacity .6s; }
+body.lit .studio.nogl { background-image: url(img/c3env/meadow.jpg); }
+body.lit .studio.nogl::before { opacity: 0; }
+body.lit.held .studio.nogl { background-image: url(img/c3env/studio.jpg); }
+body.lit.held .studio.nogl::before { opacity: 1; }
+
+/* 완성 뒤(들판): 아래 글은 풀 위 — 흰 글자 + 그늘 */
+body.lit .label { color: #FFFFFF; }
+body.lit .label .tmp { color: rgba(255,255,255,.7); }
+/* 누르는 동안(등불의 방): 위 글자도 흰색 */
+body.c3.lit.held { color: #fff; transition: color .5s; }
+body.c3.lit.held .room .role-hd .sub { color: rgba(255,255,255,.7); }
+body.c3.lit.held .role-hd h1, body.c3.lit.held .role-hd .sub { text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+
+/* 등장 단계 — 장면이 차례로 드러난다(캔버스는 제자리: 이동·크기 변화 없음 — 3D 이젤과 맞물려 있다) */
+.st { transition: opacity .9s ease; }
+body.intro .st { opacity: 0; }
+body.intro .st-easel { filter: brightness(.25); }
+body.intro.s-lamp .st-easel { opacity: 1; filter: brightness(.82); transition: opacity 1.3s ease, filter 1.6s ease; }
+body.intro.s-beam .st-easel { filter: none; }
+body.intro .st-head { transform: translateY(8px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+body.intro.s-head .st-head { opacity: 1; transform: none; }
+body.intro.s-ready .st-hint { opacity: 1; }
+body.intro.s-ready .hint.off { opacity: 0; }
+
+/* 캔버스 위 빛: 등불의 호박빛(왼쪽 앞 · 어두운 방 · 누르는 동안) / 오른쪽 창빛 / 들판의 햇빛 */
+.canvas-wrap .lamp-tint, .canvas-wrap .day-edge { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.canvas-wrap .lamp-tint { mix-blend-mode: soft-light; background: radial-gradient(95% 85% at 12% 30%, rgba(255,170,70,.6), rgba(120,60,10,.42)); opacity: 0; transition: opacity .6s; }
+body:not(.lit) .canvas-wrap .lamp-tint { opacity: calc(var(--fl, 1) * .6); transition: opacity .12s; }
+body.lit.held .canvas-wrap .lamp-tint { opacity: 1; }
+.canvas-wrap .day-edge { mix-blend-mode: screen; background: linear-gradient(260deg, rgba(255,236,200,.34), rgba(255,236,200,0) 36%); opacity: 0; transition: opacity 1.2s .4s; }
+body.s-beam:not(.lit) .canvas-wrap .day-edge { opacity: 1; }
+body.lit .canvas-wrap .day-edge { opacity: .55; background: linear-gradient(225deg, rgba(255,240,205,.4), rgba(255,240,205,0) 45%); }
+body.held .canvas-wrap .day-edge { opacity: 0; transition: opacity .4s; }
+.canvas-wrap.ready { animation: readyPulse 1.6s ease-out 1; }
+@keyframes readyPulse { 0% { box-shadow: inset 0 0 0 1px rgba(0,0,0,.28), 0 0 0 0 rgba(255,226,170,.0); } 30% { box-shadow: inset 0 0 0 1px rgba(0,0,0,.28), 0 0 0 6px rgba(255,226,170,.35); } 100% { box-shadow: inset 0 0 0 1px rgba(0,0,0,.28), 0 0 0 14px rgba(255,226,170,0); } }
+/* 누르고 비교: 햇빛 그림이 빛처럼 물러나고, 놓으면 다시 쓸고 들어온다 — 크로스페이드 아님 */
+.reveal { transition: -webkit-mask-position .65s cubic-bezier(.45,0,.2,1), mask-position .65s cubic-bezier(.45,0,.2,1);
+  -webkit-mask-image: linear-gradient(100deg, #000 42%, rgba(0,0,0,.5) 47%, transparent 54%); mask-image: linear-gradient(100deg, #000 42%, rgba(0,0,0,.5) 47%, transparent 54%);
+  -webkit-mask-size: 280% 100%; mask-size: 280% 100%; -webkit-mask-position: 0% 0; mask-position: 0% 0; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.reveal.hide { opacity: 1; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+/* 누름 반응 */
+body.c3 .btn:active { transform: scale(.97); }
+body.c3 .icon-btn { transition: opacity .12s, transform .12s; }
+body.c3 .icon-btn:active { transform: scale(.9); }
+
+@media (prefers-reduced-motion: reduce) {
+  html, body.c3, .room .role-hd .sub, .label, .label .tmp, .studio .veil, .studio .veil::after, .studio #gl { transition-duration: .2s; }
+  .after > * { opacity: 1; transform: none; }
+  .after.in > * { animation: none; }
+  .hold-tip.in { animation: none; }
+  .st, .reveal, .canvas-wrap .lamp-tint, .canvas-wrap .day-edge { transition: opacity .3s !important; }
+  .reveal { -webkit-mask-image: none; mask-image: none; }
+  .reveal.hide { opacity: 0; }
+  body.intro .st-easel, body.intro .st-head { transform: none; filter: none; }
+  .canvas-wrap.ready { animation: none; }
+}
+
+/* 끝 단추 공통 — 처음으로(체험 목록) · 수집함에 저장 */
+.actions { grid-template-columns: 1fr 1.4fr; }
+.actions .btn[disabled] { background: rgba(255,255,255,.14); color: rgba(255,255,255,.8); }
+.actions .btn.home { text-decoration: none; }

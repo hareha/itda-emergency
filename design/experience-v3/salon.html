@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 11/29 v3 살롱 = 배경 그림 + 역할 문장 + 안내 시트(다른 체험과 같은 짜임) · 3D 입장 연출판은 salon-3d.html -->
+<base href="../experience-v2/proto/">
+<script src="../../experience-v3/i18n.js"></script><script src="../../experience-v3/ready.js"></script>  <!-- 11/23: 앱 언어(영 · 일 · 중) -->
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0b0605">
+<title>B · 올해의 그림</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Freesentation/Freesentation.css">
+<link rel="stylesheet" href="proto-base.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+<link rel="stylesheet" href="../../experience-v3/cam.css">
+<link rel="stylesheet" href="../../experience-v3/guide.css">
+<script src="../../experience-v3/introctl.js"></script>  <!-- 11/20: ?intro=only · ?nointro (앱 구역 화면) -->
+
+<style>
+html,body{margin:0;height:100%;background:#0b0605;overflow:hidden}
+.salon-bg{position:fixed;inset:0;background:#0b0605 url("../../experience-v3/img/salon_bg.jpg") center 22%/cover no-repeat}   /* 11/29 모네 〈카미유(초록 드레스의 여인)〉 1866 — 살롱 입선작(브레멘 쿤스트할레, 퍼블릭 도메인) */
+.salon-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,6,5,.72) 0%,rgba(11,6,5,.25) 30%,rgba(11,6,5,.2) 48%,rgba(11,6,5,.8) 72%,rgba(11,6,5,.95) 100%)}
+body.salon-lite .topbar{position:fixed!important;left:0;right:0;top:0;z-index:5;color:#FFF7EA;background:transparent!important}
+</style>
+</head>
+<body class="page salon-lite">
+<div class="salon-bg" aria-hidden="true"></div>
+<div class="topbar">
+  <a class="icon-btn" href="../../experience-v3/index.html" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.375 5.25L8.625 12l6.75 6.75" style="stroke-width:2.25"/></svg></a>
+  <div class="tb-title" data-zone="살롱"></div><span></span>
+</div>
+<div class="v3-role has-back" id="role">
+  <p class="eyebrow">Salon de 1873</p>
+  <h1>당신은 살롱의 심사위원입니다</h1>
+  <p class="lead">당시 아카데미가 추구했던 아름다움의 기준으로 그림을 심사해 보세요.</p>
+</div>
+<script type="module" src="../../experience-v3/salon-lite.js"></script>
+</body>
+</html>

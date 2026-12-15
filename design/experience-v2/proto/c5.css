@@ -1,0 +1,212 @@
+/* C5 모네 전시관 — 살아 있는 연작 (보기형, 질문 없음)
+   벽에는 연작이 따로따로 걸려 있다(연작 벽). 한 줄을 누르면 그 연작이 한 점이 되어 화면을 채우고,
+   열리면 해는 폰의 지금 시간에 가 있다("지금 15:40 · 햇빛 속 건초더미"). 호 위의 해를 끌면 때가 바뀐다 — 그림 사이는
+   붓자국 · 빛 쓸림 · 번짐 · 겹칠 가운데 고른 규칙으로 건넌다(캔버스 픽셀 고르기, 크로스페이드·메쉬 변형 없음).
+   포인트 주황은 지금 보는 때 하나. 출구 벽의 문장은 방이 한 번 묻고 답하지 않는다. */
+html { background: #0E0D0C; }
+body.c5 { --page-bg: #0E0D0C; background: #0E0D0C; color: #FFFFFF; }
+.room .role-hd { padding-top: 10px; }
+.room .role-hd .sub { margin-top: 6px; font-size: 13.5px; color: rgba(255,255,255,.62); }
+
+/* ── 〈인상, 해돋이〉 — 마지막 방의 한 점. 그림 비율 그대로의 틀 하나(자르지 않는다).
+   비추기 틀 = 그림이 맺히는 자리 = 장면이 풀리고 되돌아오는 자리. 틀의 크기 · 자리는 처음부터 끝까지 바뀌지 않는다.
+   장면이 틀 밖으로 번지는 동안은 화면 전체 크기의 캔버스(.sun-cv)가 그린다 */
+.sun-wrap { margin: 14px 0 0; }
+.sun-stage { position: relative; width: min(100%, calc((100dvh - var(--sun-rest, 440px)) * 1.2893)); margin: 0 auto; aspect-ratio: var(--ar, 2048 / 1589); overflow: hidden; background: #12100E; isolation: isolate; }
+.sun-stage > video, .sun-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sun-stage > video { object-fit: cover; object-position: 50% 50%; z-index: 1; }
+/* 영상은 웹GL 의 텍스처로만 쓴다(보이지 않게). 웹GL 이 없을 때만 그림 아래에서 드러난다 */
+.sun-stage > video { opacity: 0; }
+.sun-stage.nogl > video { opacity: 1; }
+/* 실제 영상은 그림에 맞춰 1.05배 · 아래로 2.5%(c5.js SCENE_FIT 과 같은 값 — 웹GL 이 없을 때) */
+.sun-stage:not(.tmp-vid) > video { transform: translateY(2.5%) scale(1.05); }
+/* 그림 — 틀에 그대로 맺힌다(자리 · 크기 그대로, 움직임 없음) */
+.sun-stage > img { object-fit: fill; z-index: 2; opacity: 0; transition: opacity 1.1s ease; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.sun-stage.shown > img { opacity: 1; }
+/* 장면이 도는 동안은 화면 캔버스가 이 자리를 맡는다(같은 자리 · 같은 그림에서 넘겨받음) */
+.sun-stage.live { background: transparent; }
+.sun-stage.live > img { visibility: hidden; }
+.sun-stage.live > video { opacity: 0; }
+/* 웹GL 이 없을 때: 그림 자체를 천천히 걷어 영상이 드러나게(2.5초, ease-in-out) */
+.sun-stage.nogl > img { transition: opacity 2.5s cubic-bezier(.45,0,.55,1); }
+.sun-stage.nogl.scene > img { opacity: 0; }
+
+/* 화면 캔버스 — 화면 전체 크기(또렷하게 그리려고 CSS 로 키우지 않는다). 틀 밖은 투명 */
+.sun-cv { position: fixed; top: 0; bottom: 0; left: 0; right: 0; width: 100%; height: 100%; max-width: 480px; margin: 0 auto; z-index: 25; display: block;
+  pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
+.sun-cv.on { opacity: 1; visibility: visible; pointer-events: auto; touch-action: none; transition: none; }
+/* 인식 직후: 비추기 화면 위로 장면이 부드럽게 든다 */
+.sun-cv.soft { transition: opacity .9s ease, visibility 0s; }
+
+/* 비추기 — 폰 카메라가 본 어두운 전시장: 틀 안에 초점이 안 맞은 그림, 네 귀. 점선 없음 */
+.scan { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; color: #fff; background: #12100E; overflow: hidden; transition: opacity 1.1s ease; }
+.scan-view { position: absolute; inset: 0; background: url('img/c5/sunrise-painting.jpg') center / 100% 100% no-repeat; filter: blur(14px) brightness(.42) saturate(.8); opacity: .9; transform: scale(1.02); transition: filter 1.1s ease, opacity 1.1s ease, transform 1.1s cubic-bezier(.4,0,.2,1); }
+.scan::after { content: ''; position: absolute; inset: 0; background: radial-gradient(80% 90% at 50% 50%, transparent 45%, rgba(10,9,8,.6) 100%); pointer-events: none; transition: opacity 1.1s ease; }
+/* 틀 = 그림이 맺힐 자리 그 자체(inset 0). 크기 · 자리는 움직이지 않는다 */
+.scan-frame { position: absolute; inset: 0; z-index: 1; }
+.scan-frame i { position: absolute; width: 22px; height: 22px; border: 0 solid rgba(255,255,255,.9); transition: border-color .4s, opacity .5s; }
+.scan-frame i:nth-child(1) { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
+.scan-frame i:nth-child(2) { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
+.scan-frame i:nth-child(3) { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
+.scan-frame i:nth-child(4) { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
+.scan-txt { position: relative; z-index: 1; display: grid; gap: 8px; text-align: center; transition: opacity .4s; }
+.scan-txt b { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.4; }
+.scan-txt small { font-family: var(--body); font-weight: 500; font-size: 12px; color: rgba(255,255,255,.45); }
+.scan:active .scan-view { opacity: .7; }
+/* 인식: 네 귀는 제자리에서 잠깐 주황으로 잠긴 뒤 사라지고, 그 위로 장면이 든다(그림을 또렷하게 먼저 보이지 않는다) */
+.sun-stage[data-state="found"] .scan-txt, .sun-stage[data-state="shown"] .scan-txt { opacity: 0; }
+.sun-stage.shown .scan { opacity: 0; pointer-events: none; }
+
+/* "임시 영상" — 장면일 때만, 오른쪽 위에 작게(영상에는 아무것도 굽지 않는다) */
+.sun-tmp { position: fixed; right: max(12px, calc(50vw - 240px + 12px)); top: calc(60px + var(--safe-t)); z-index: 33; padding: 2px 6px; border-radius: 3px; background: rgba(0,0,0,.32); color: rgba(255,255,255,.7); font-family: var(--body); font-weight: 500; font-size: 10.5px; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+body.c5:has(.sun-stage.scene) .sun-tmp { opacity: 1; }
+
+/* 장면의 때와 곳 — 화면 아래에 작고 조용히 */
+.sun-cap { position: fixed; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto; z-index: 32; padding: 48px var(--pad) calc(22px + var(--safe-b)); pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,9,8,0), rgba(10,9,8,.28)); opacity: 0; transition: opacity 1.6s ease; }
+.sun-cap.on { opacity: 1; }
+.sun-cap b { display: block; font-family: var(--display); font-weight: 600; font-size: 13px; color: rgba(255,255,255,.82); text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.sun-cap small { display: block; margin-top: 3px; font-size: 11px; color: rgba(255,255,255,.55); text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+
+/* 장면이 화면을 채우는 동안 — 글자 · 단추는 물러나고, 위의 뒤로 단추만 장면 위에 옅게 */
+body.c5 .room .role-hd > *, body.c5 .tb-title { transition: opacity 1.4s ease; }
+body.c5.immersed .room .role-hd > * { opacity: 0; }
+body.c5.immersed .topbar { background: transparent; }
+body.c5.immersed .topbar .icon-btn { opacity: .7; filter: drop-shadow(0 1px 4px rgba(0,0,0,.35)); }
+body.c5.immersed .room .series-link, body.c5.immersed .room .exit-link { opacity: 0; transition: opacity 1.2s ease; }
+
+/* 틀 아래 한 자리 — 끝의 한 줄과 단추(자리는 처음부터 잡아 두어 끝나도 틀이 움직이지 않는다) */
+.sun-below { display: grid; padding: 14px 0 0; min-height: 132px; }
+.sun-end { grid-area: 1 / 1; transition: opacity 1.2s ease, transform 1.2s var(--ease-out); opacity: 0; transform: translateY(6px); pointer-events: none; }
+.sun-end.on { opacity: 1; transform: none; pointer-events: auto; }
+.sun-line { margin: 0; font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.4; }
+.sun-meta { margin: 6px 0 0; font-size: 13px; color: rgba(255,255,255,.5); }
+.sun-end.on .sun-acts { animation: fadeUp .9s .35s var(--ease-out) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.sun-acts { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 16px; }
+/* 끝 단추 공통 — [처음으로 | 수집함에 저장], 아래에 다시 보기(글자 링크) */
+.sun-acts .sun-btn { height: 48px; }
+.sun-btn[disabled] { background: rgba(255,255,255,.14); color: rgba(255,255,255,.8); }
+.sun-links { grid-column: 1 / -1; display: flex; justify-content: center; }
+.sun-link { background: none; border: 0; padding: 4px 8px; font: 600 14px/1.4 var(--body); color: rgba(255,255,255,.7); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.3); cursor: pointer; }
+.sun-btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 22px; background: #fff; color: #111; font-family: var(--body); font-weight: 700; font-size: 14.5px; transition: transform .12s, background .2s; }
+.sun-btn svg { width: 17px; height: 17px; }
+.sun-btn:active { transform: scale(.98); }
+.sun-btn.quiet { background: transparent; color: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.28); }
+.sun-btn.quiet:active { background: rgba(255,255,255,.1); }
+
+/* 연작 보기 — 조용한 링크. 열리면 연작 벽이 아래에 */
+.series-link { display: flex; justify-content: center; padding: 18px 0 0; }
+.series-link, .exit-link { opacity: 0; visibility: hidden; transition: opacity 1s ease .4s, visibility 0s 1.4s; }
+.room.ended .series-link, .room.ended .exit-link { opacity: 1; visibility: visible; transition: opacity 1s ease .5s, visibility 0s; }
+.series-link .btn { width: auto; color: rgba(255,255,255,.6); gap: 4px; }
+.series-link .btn svg { width: 18px; height: 18px; transition: transform .3s var(--ease-out); }
+.series-link .btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.wall:not([hidden]) { animation: capIn .6s ease both; }
+
+/* ── 연작 벽: 모티프마다 한 줄 — 이름표 + 액자 다섯이 나란히(따로 걸린 그림들). 벽은 어둡고 그림만 조명 */
+.wall { position: relative; flex: 1; display: flex; flex-direction: column; margin: 8px calc(-1 * var(--pad)) 0; padding: 22px 0 0;
+  background: linear-gradient(180deg, #171514 0%, #1D1A18 60%, #141211 100%); overflow: hidden; }
+.wall::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 100%; background: radial-gradient(120% 70% at 50% 18%, rgba(255,230,190,.08), transparent 60%); pointer-events: none; }
+.wall-strip { display: grid; gap: 34px; margin: auto 0; padding: 4px var(--pad) 26px; }
+.motif { display: grid; gap: 12px; width: 100%; color: #fff; text-align: left; }
+.motif-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 2px; }
+.motif-hd b { font-family: var(--display); font-weight: 800; font-size: 17px; }
+.motif-hd b::before { content: none; }
+.motif-hd small::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 1.5px solid rgba(255,255,255,.55); border-top: 1.5px solid rgba(255,255,255,.55); transform: translateY(-1px) rotate(45deg); }
+.motif-hd small { font-family: var(--body); font-weight: 500; font-size: 12.5px; color: rgba(255,255,255,.55); white-space: nowrap; }
+.motif.seen .motif-hd b::after { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 3px; background: var(--point); margin-left: 7px; vertical-align: 2px; }
+.row { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); align-items: end; gap: 6px; max-width: var(--rw, 100%); margin: 0 auto; width: 100%; }
+.row .fr { position: relative; min-width: 0; padding: 3px; border-radius: 1px;
+  background: linear-gradient(135deg, #9C7A3C, #5E4520 40%, #A88445 62%, #4A3618);
+  box-shadow: 0 12px 18px -10px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,236,180,.18);
+  transition: transform .25s var(--ease-out); }
+.row img { width: 100%; height: auto; display: block; background: #1A1714; }
+.motif:active .fr { transform: translateY(1px) scale(.985); }
+.floor { flex: none; margin-top: auto; height: 14px; background: linear-gradient(180deg, #2A2320, #141211); box-shadow: 0 -1px 0 rgba(255,255,255,.06); }
+
+/* 출구 벽의 문장 — 벽에 쓰인 글처럼 작게, 한 번 떠오른다 */
+.wall-line { position: relative; margin: auto 0 0; padding: 6px var(--pad) 26px; font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.62); text-align: center; animation: lineIn 2.4s ease both; }
+@keyframes lineIn { from { opacity: 0; } to { opacity: 1; } }
+.exit-link { padding: 22px 0 2px; display: flex; justify-content: center; }
+.exit-link .btn { width: auto; color: rgba(255,255,255,.6); gap: 4px; }
+.exit-link .btn svg { width: 18px; height: 18px; }
+
+/* ── 보기 — 전체 화면 */
+.view { position: fixed; inset: 0; z-index: 50; max-width: 480px; margin: 0 auto; background: #070706; display: flex; flex-direction: column; animation: scrIn .35s ease both; }
+.view .topbar.dark { background: transparent; }
+.view-count { font-family: var(--display); font-weight: 600; font-size: 12px; color: rgba(255,255,255,.5); letter-spacing: .04em; padding-right: 4px; }
+
+/* 지금 시간의 그림 — 시계는 희게, 무엇이 보이는지는 흐리게. 열릴 때 한 번 떠오른다 */
+.now-line { flex: none; display: flex; justify-content: center; align-items: baseline; gap: 8px; padding: 2px var(--pad) 0; font-family: var(--display); font-size: 13.5px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; }
+.now-line b { font-weight: 700; color: #fff; }
+.now-line span { font-weight: 500; color: rgba(255,255,255,.55); overflow: hidden; text-overflow: ellipsis; }
+.now-line.in { animation: capIn .7s ease both; }
+
+/* 하늘 — 호(지평선 위의 반원) + 눈금 + 해. 해는 지금 보는 그림의 하늘색으로 빛난다 */
+.sky { position: relative; flex: none; height: 132px; margin: 0 var(--pad); touch-action: none; user-select: none; -webkit-user-select: none; }
+.sky svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sky .horizon { stroke: rgba(255,255,255,.16); stroke-width: 1; }
+.sky .arc { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 1; stroke-dasharray: 2 4; }
+.sky .arc-done { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1; }
+.sky .tick { fill: #070706; stroke: rgba(255,255,255,.5); stroke-width: 1.2; transition: fill .3s, stroke .3s; }
+.sky .tick.on { fill: var(--point); stroke: var(--point); }
+.sky text { font-family: var(--display); font-weight: 600; font-size: 11px; fill: rgba(255,255,255,.48); transition: fill .3s; }
+.sky text.on { fill: #fff; }
+.sun { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; display: grid; place-items: center; cursor: grab; outline: none; will-change: transform; transition: opacity .5s; }
+.sun::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fff 0 28%, var(--sunc, #F2D9A8) 70%); box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 0 22px 7px var(--sunglow, rgba(242,217,168,.45)), 0 0 60px 20px var(--sunglow2, rgba(242,217,168,.16)); transition: box-shadow .6s, background .6s; }
+.sun:active { cursor: grabbing; }
+.sky.dragging .sun::before { box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 0 26px 10px var(--sunglow, rgba(242,217,168,.55)), 0 0 70px 26px var(--sunglow2, rgba(242,217,168,.2)); }
+.sun.dim { opacity: 0; }
+
+/* 무대 — 액자 하나. 그림 비율대로 안에 맞춘다 */
+.stage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 6px var(--pad) 4px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.frame { position: relative; padding: 3px; background: #1C1915; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 50px -18px rgba(0,0,0,.9), 0 0 90px rgba(255,220,170,.06); }
+.frame canvas { display: block; background: #121110; }
+.paused { position: absolute; right: 10px; top: 10px; padding: 4px 8px; border-radius: 3px; background: rgba(0,0,0,.55); color: rgba(255,255,255,.85); font-family: var(--display); font-weight: 600; font-size: 11px; letter-spacing: .04em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: capIn .3s ease both; }
+
+/* 캡션 — 때 · 제목 · 연도 소장처 */
+.caption { flex: none; width: 100%; min-height: 62px; }
+.cap-when { font-family: var(--display); font-weight: 600; font-size: 12.5px; color: var(--point); }
+.cap-title { margin-top: 3px; font-family: var(--display); font-weight: 800; font-size: 17px; line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap-meta { margin-top: 3px; font-size: 13px; color: rgba(255,255,255,.58); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.caption.fade .cap-when, .caption.fade .cap-title, .caption.fade .cap-meta { animation: capIn .5s ease both; }
+.caption.fade .cap-title { animation-delay: 60ms; } .caption.fade .cap-meta { animation-delay: 120ms; }
+@keyframes capIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* 건너는 방식 — 그림 아래 작은 글자 넷. 지금 것은 흰 글자 + 짧은 밑줄. 단추는 44px 높이로 손가락에 맞춘다 */
+.styles { flex: none; display: flex; justify-content: center; gap: 4px; padding: 0 var(--pad); }
+.styles button { position: relative; height: 40px; padding: 0 9px; font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: -0.01em; color: rgba(255,255,255,.4); transition: color .25s; }
+.styles button { border-radius: 16px; height: 32px; margin: 4px 0; padding: 0 11px; }
+.styles button.on { color: #fff; background: rgba(255,255,255,.1); }
+
+/* 남기기 — 조용한 단추 하나. 남기면 그 자리에 한 장의 하루 작은 사본과 한 줄 */
+.actions { flex: none; min-height: 80px; padding: 8px var(--pad) calc(18px + var(--safe-b)); display: grid; align-items: center; }
+.keep { justify-self: center; height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,.28); color: rgba(255,255,255,.88); font-family: var(--body); font-weight: 600; font-size: 14.5px; transition: background .2s, border-color .2s, transform .12s; }
+.keep:active { background: rgba(255,255,255,.1); transform: scale(.98); }
+.kept { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; animation: capIn .45s ease both; }
+.kept img { height: 60px; width: auto; max-width: 96px; object-fit: cover; padding: 2px; background: #1C1915; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 10px 18px -8px rgba(0,0,0,.9); }
+.kept-txt { min-width: 0; }
+.kept-txt b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: -0.02em; line-height: 1.3; }
+.kept-txt small { display: block; margin-top: 2px; font-size: 12px; color: rgba(255,255,255,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kept-txt a { display: inline-flex; align-items: center; height: 30px; margin-top: 6px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(255,255,255,.28); font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.85); text-decoration: none; }
+
+body.c5 h1, body.c5 h2, body.c5 .tb-title, body.c5 .btn, body.c5 .cap-title, body.c5 .kept-txt b, body.c5 .now-line, body.c5 .styles button { letter-spacing: 0; }
+
+@media (max-height: 700px) {
+  .sun-wrap { margin-top: 8px; } .sun-below { min-height: 120px; padding-top: 10px; }
+  .wall-strip { gap: 20px; }
+  .sky { height: 112px; } .now-line { font-size: 12.5px; } .styles button { height: 36px; }
+  .stage { gap: 8px; } .caption { min-height: 56px; } .cap-title { font-size: 15.5px; }
+  .actions { min-height: 66px; padding-top: 4px; } .keep { height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun-cv.soft { transition: opacity .3s ease, visibility 0s; }
+  .wall:not([hidden]), .sun-end.on .sun-acts { animation: none; }
+  .series-link, .exit-link, .scan, .scan-view, .scan-frame { transition: none; }
+  .sun-stage > img, .sun-stage.nogl > img, .sun-end, .sun-tmp { transition-duration: .2s; }
+  .sun-cap { transition-duration: .6s; }
+  .wall-line, .view, .now-line.in, .caption.fade .cap-when, .caption.fade .cap-title, .caption.fade .cap-meta, .kept, .paused { animation: none; }
+  .row .fr, .styles button, .sun::before, .sky text, .sky .tick, .keep { transition: none; }
+}
+

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>MONET 100 · 도슨트</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Freesentation/Freesentation.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+<style>
+/* 비상용 도슨트 — 음원은 이 사본 안(monet100-web/audio/v1202/{언어}/{트랙}.mp3), 목록 · 번호 = 앱 docent.ts */
+:root{--bg:#F1F1EF;--card:#FFFFFF;--ink:#111111;--sub:#707070;--line:#E4E1DA;--sage:#739071;--sageTint:#EEF2EC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Freesentation,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(140px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:6px;height:52px}
+.top a{display:grid;place-items:center;width:40px;height:40px;margin-left:-10px;color:var(--ink)}
+.top h1{margin:0;font:800 24px Paperlogy,sans-serif}
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 6px}
+.langs button{height:44px;border:0;border-radius:12px;background:#E7E5E0;font:600 15px Freesentation,sans-serif;color:var(--ink)}
+.langs button[aria-pressed=true]{background:var(--sage);color:#fff;font-weight:700}
+.sec{margin:20px 4px 10px;font-size:17px;font-weight:700}
+.list{display:flex;flex-direction:column;gap:8px}
+.tr{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-radius:16px;background:var(--card);text-align:left;font:inherit;color:inherit}
+.tr .n{flex:none;width:34px;font:700 15px Freesentation,sans-serif;color:var(--sub);font-variant-numeric:tabular-nums}
+.tr .t{flex:1;min-width:0}
+.tr b{display:block;font-size:16px;font-weight:700}
+.tr span{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
+.tr.on{background:var(--sageTint);box-shadow:inset 0 0 0 2px var(--sage)}
+.tr.on .n{color:var(--sage)}
+.player{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.player .in{max-width:520px;margin:0 auto}
+.player p{margin:0 0 8px;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player audio{width:100%;display:block}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="index.html" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M15.375 5.25L8.625 12l6.75 6.75"/></svg></a><h1>도슨트</h1></div>
+  <div class="langs" id="langs">
+    <button type="button" data-l="ko" aria-pressed="true">한국어</button>
+    <button type="button" data-l="en" aria-pressed="false">English</button>
+    <button type="button" data-l="ja" aria-pressed="false">日本語</button>
+    <button type="button" data-l="zh" aria-pressed="false">中文</button>
+  </div>
+  <div id="box"></div>
+</main>
+<div class="player" id="player" hidden><div class="in"><p id="now"></p><audio id="au" controls preload="none"></audio></div></div>
+<script>
+(function () {
+  /* [번호, 파일, 층, 제목] — 번호는 현장 원고(1128) 번호 */
+  var T = [
+    ['01', 't01', '4F', '접수 및 안내'], ['02', 't02', '4F', '살롱'], ['03', 't03', '4F', '변화의 복도 · 시민사회'],
+    ['04-1', 't04a', '4F', '변화의 복도 · 산업혁명'], ['04-2', 't04b', '4F', '변화의 복도 · 튜브 물감'], ['05', 't05', '4F', '변화의 복도 · 사진기'],
+    ['06', 't06', '4F', '인상파 전시회'], ['07', 't08', '3F', '모네 전시관 · 연작 소개'], ['08', 't09', '3F', '생라자르역'],
+    ['09', 't10', '3F', '루앙 대성당'], ['10', 't11', '3F', '런던 국회의사당'], ['11', 't12', '3F', '포플러나무'],
+    ['12', 't13', '3F', '건초더미 연작'], ['13', 't14', '3F', '수련'], ['14', 't15', '3F', '지베르니'],
+    ['15', 't16', '3F', '건초더미 체험 공간'], ['16', 't17', '3F', '감각의 계보 및 마무리 · 전실']
+  ];
+  var lang = 'ko', cur = null;
+  try { var s = localStorage.getItem('m100_em_lang'); if (s) lang = s; } catch (e) {}
+  var box = document.getElementById('box'), au = document.getElementById('au');
+  function render() {
+    var h = '';
+    ['4F', '3F'].forEach(function (f) {
+      h += '<p class="sec">' + (f === '4F' ? '4층' : '3층') + '</p><div class="list">';
+      T.forEach(function (t) { if (t[2] === f) h += '<button type="button" class="tr' + (cur === t[1] ? ' on' : '') + '" data-id="' + t[1] + '"><span class="n">' + t[0] + '</span><span class="t"><b>' + t[3] + '</b></span></button>'; });
+      h += '</div>';
+    });
+    box.innerHTML = h;
+    document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === lang ? 'true' : 'false'); });
+  }
+  function play(id, keepTime) {
+    var t = T.filter(function (x) { return x[1] === id; })[0]; if (!t) return;
+    var at = keepTime ? au.currentTime : 0;
+    cur = id; au.src = 'monet100-web/audio/v1202/' + lang + '/' + id + '.mp3';
+    document.getElementById('now').textContent = t[0] + '  ' + t[3];
+    document.getElementById('player').hidden = false;
+    au.addEventListener('loadedmetadata', function f() { au.removeEventListener('loadedmetadata', f); if (at) au.currentTime = at; });
+    au.play().catch(function () {});
+    render();
+  }
+  box.addEventListener('click', function (e) { var b = e.target.closest('.tr'); if (b) play(b.dataset.id); });
+  document.getElementById('langs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; lang = b.dataset.l;
+    try { localStorage.setItem('m100_em_lang', lang); } catch (x) {}
+    if (cur) play(cur, false); else render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
