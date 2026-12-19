@@ -1,0 +1,24 @@
+{
+ "engine": "yolo",
+ "file": "props3d-yolo.onnx",
+ "imgsz": 416,
+ "classes": [
+  "ticket",
+  "tube"
+ ],
+ "names": {
+  "ticket": "노르망디행 기차표",
+  "tube": "튜브물감 상자"
+ },
+ "trigger": {
+  "k": 2,
+  "n": 4,
+  "score": 0.55,
+  "min_area": 0.004
+ },
+ "fast": {
+  "file": "props3d-yolo-320.onnx",
+  "imgsz": 320,
+  "score": 0.55
+ }
+}

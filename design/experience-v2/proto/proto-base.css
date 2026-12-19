@@ -1,9 +1,9 @@
 /* 체험 재기획 v2 프로토타입 공용 — 부스 프로토타입(booth/css/base.css)의 토큰·상단 바·버튼·시트·토스트를 그대로 가져옴
    흰 바탕 · 검정 글자 · 포인트 한 색(#D9672F) · 헤어라인 · Freesentation(본문) · Paperlogy(디스플레이) */
 @font-face { font-family: 'Paperlogy'; font-weight: 800; font-display: swap;
-  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); }
+  src: url('../../../vendor/noonnu/Paperlogy-8ExtraBold.woff2') format('woff2'); }
 @font-face { font-family: 'Paperlogy'; font-weight: 600; font-display: swap;
-  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2'); }
+  src: url('../../../vendor/noonnu/Paperlogy-6SemiBold.woff2') format('woff2'); }
 
 :root {
   --bg: #FFFFFF; --panel: #F5F5F3; --ink: #111111; --dim: #707070; --point: #D9672F;
