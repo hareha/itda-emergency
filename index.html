@@ -668,7 +668,7 @@ html[lang="ko"] body, html[lang="ko"] body * { word-break: keep-all; }
   });
   /* 맨 위 뒤로 · 프로필, 아래 스캔 단추는 비상용에선 쓸 곳이 없어 숨김 */
   var top = btns.filter(function (b) { var r = b.getBoundingClientRect(); return r.top < 50; });
-  top.forEach(function (b) { if (b !== langB) b.style.visibility = 'hidden'; });
+  top.forEach(function (b) { if (b !== langB) b.style.display = 'none'; });
   var startB = btns.filter(function (b) { return txt(b) === '관람 시작하기'; })[0];
   if (startB && startB.previousElementSibling && startB.previousElementSibling.tagName === 'BUTTON') startB.previousElementSibling.style.display = 'none';
 
@@ -681,7 +681,9 @@ html[lang="ko"] body, html[lang="ko"] body * { word-break: keep-all; }
     var cOn = getComputedStyle(lab[0]).color, cOff = getComputedStyle(lab[1]).color;
     if (pill) pill.style.transition = 'transform .25s ease';
     var cur = 0;
-    function mark(i) { if (i === cur) return; cur = i; lab.forEach(function (l, k) { l.style.color = k === i ? cOn : cOff; }); if (pill) pill.style.transform = 'translateX(' + (tabs[i].offsetLeft - tabs[0].offsetLeft) + 'px)'; }
+    function mark(i) { if (i === cur) return; cur = i; lab.forEach(function (l, k) { l.style.color = k === i ? cOn : cOff; }); place(); }
+    function place() { if (!pill) return; pill.style.width = tabs[cur].offsetWidth + 'px'; pill.style.transform = 'translateX(' + (tabs[cur].offsetLeft - tabs[0].offsetLeft) + 'px)'; }
+    place(); window.addEventListener('resize', place);
     var heads = ['도슨트', '체험', '공간 안내', '관람 정보'].map(function (h, i) {
       if (i === 0) return btns.filter(function (b) { return /^01 /.test(txt(b)); })[0];
       return [].slice.call(sc.querySelectorAll('div')).filter(function (d) { return txt(d) === h && parseFloat(getComputedStyle(d).fontSize) >= 18; })[0];
